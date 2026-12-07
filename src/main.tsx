@@ -1,4 +1,4 @@
-import { mountCoreScene } from './core-scene';
+import { mountRequestDemo } from './request-demo';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
 import './navigation';
@@ -22,5 +22,4 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   });
 }
 
-const scene = document.querySelector<HTMLElement>('.journey');
-if (scene) mountCoreScene(scene);
+mountRequestDemo();

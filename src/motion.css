@@ -255,17 +255,8 @@
 
 @keyframes reading-progress { to { transform: scaleX(1); } }
 
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation-duration: 130ms; }
-::view-transition-new(root) { animation-duration: 300ms; }
-::view-transition-group(atlas-cover) { animation-duration: 420ms; animation-timing-function: var(--motion-ease); }
-[data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] img { view-transition-name: atlas-cover; }
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  [data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] img { view-transition-name: none; }
   .button:active, .button:not(:disabled):hover, .project:hover .visual img, .project:hover .trace-preview, .atlas-preview-panel { transform: none; }
 }
 
