@@ -45,3 +45,7 @@ if (preview instanceof HTMLElement && window.matchMedia('(hover: hover) and (poi
     delete stage.dataset.spotlight;
   });
 }
+
+import { mountLanguageArt } from './language-art';
+const languageStage = document.querySelector<HTMLElement>('.language-stage');
+if (languageStage) mountLanguageArt(languageStage);
