@@ -18,16 +18,17 @@
     <div class="shell header-inner">
       <a class="brand" href="../" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="../#work" aria-current="location">Work</a>
-        <a href="../#experience">Experience</a>
-        <a href="../#resume">Résumé</a>
+        <a href="../#experience"><span aria-hidden="true">◎</span>Systems</a>
+        <a href="../#work" aria-current="location"><span aria-hidden="true">▦</span>Projects</a>
+        <a href="../#notes"><span aria-hidden="true">≡</span>Notes</a>
+        <a href="../#resume"><span aria-hidden="true">↗</span>Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="shell subpage">
 <a class="text-link" href="../#work">Back to selected work</a>
     <header class="case-intro">
-      <p class="project-type">Fleet telemetry UI prototype</p>
+      <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
       <h1>RevTrack</h1>
       <p>Fleet operators need to know where a vehicle was last seen, how fresh that information is, and which units need a closer look.</p>
     </header>
@@ -37,10 +38,10 @@
     </figure>
 
     <section class="case-section" data-reveal aria-labelledby="contribution-heading">
-      <h2 id="contribution-heading">What I built</h2>
-      <p>I built the Flutter fleet screens and a Go demo API backed by simulated telemetry. The prototype brings fleet status, last reported positions, and vehicle details into one workspace.</p>
+      <h2 id="contribution-heading">From telemetry to the operator’s screen</h2>
+      <p>I built RevTrack’s mobile prototype in Flutter. A Go demo API supplies simulated vehicle updates, so an operator can check the last known position, its timestamp, and the vehicle’s status together.</p>
       <p>The RevAuto Command Center shows how a route can be previewed from the same operational context. The portfolio replay below uses a separate simulated trip and clearly marks when a unit stops sending updates.</p>
-      <p>Next, I want to connect vehicle alerts to a maintenance ticket workflow so teams can track inspections through resolution.</p>
+      <p>I’m planning a desktop web client using TypeScript and JavaScript. I want dispatchers to move from a vehicle alert to a maintenance ticket and follow the inspection through resolution.</p>
       <div class="case-links">
         <a class="text-link" href="https://github.com/Jonathan1366/RevTrack">View RevTrack source</a>
         <a class="text-link" href="https://revauto-panel.vercel.app/command-center">Open RevAuto Command Center</a>

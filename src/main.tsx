@@ -1,12 +1,31 @@
 import { createRoot } from 'react-dom/client';
-import { AtlasPreview } from './atlas-preview';
+import { ProjectPreview } from './atlas-preview';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
 import './navigation';
 import { enableCaseImages } from './image-viewer';
 
 const preview = document.querySelector('[data-atlas-preview]');
-if (preview) createRoot(preview).render(<AtlasPreview />);
+if (preview) createRoot(preview).render(<ProjectPreview project="atlas" />);
+const fleet = document.querySelector('[data-fleet-preview]');
+if (fleet) createRoot(fleet).render(<ProjectPreview project="fleet" />);
+
+const tracePlay = document.querySelector<HTMLButtonElement>('.trace-play');
+if (tracePlay) {
+  tracePlay.hidden = false;
+  tracePlay.onclick = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector<HTMLElement>('.trace-visual .trace-error')?.closest('.trace-preview')?.classList.toggle('highlight-failure');
+      return;
+    }
+    document.querySelectorAll<HTMLElement>('.trace-preview-grid i').forEach((bar, index) => {
+      bar.getAnimations().forEach(animation => animation.cancel());
+      bar.animate([{ scale: '0 1' }, { scale: '1 1' }], {
+        duration: 450, delay: index * 160, fill: 'backwards', easing: 'ease-out'
+      });
+    });
+  };
+}
 enableCaseImages();
 mountReplays();
 mountTrace();

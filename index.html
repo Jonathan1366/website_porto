@@ -18,9 +18,10 @@
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#resume">Résumé</a>
+        <a href="#experience"><span aria-hidden="true">◎</span>Systems</a>
+        <a href="#work"><span aria-hidden="true">▦</span>Projects</a>
+        <a href="#notes"><span aria-hidden="true">≡</span>Notes</a>
+        <a href="#resume"><span aria-hidden="true">↗</span>Contact</a>
       </nav>
     </div>
   </header>
@@ -31,19 +32,99 @@
       <div class="hero-copy">
         <p class="location"><span class="location-pin" aria-hidden="true"></span> Jakarta, Indonesia</p>
         <h1 id="hero-heading">Jonathan <br><em>Farrel Emanuel</em></h1>
-        <p class="hero-role">Backend Software Engineer</p>
-        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. I work with Go, Python, Java, and C++. At Hyperscal, my production Go services help field teams find and resolve related outages.</p>
+        <p class="hero-role">Backend engineer with a full-stack practice</p>
+        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. I build production Go services and the interfaces people use to understand them. My tools include Go, Python, Java, and C++. I’m also exploring Rust.</p>
         <div class="actions">
           <a class="button primary" href="#work">View selected work</a>
-          <a class="button secondary" href="mailto:jonathanfarelemanuel@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>
+          <a class="button secondary" href="#experience">Explore the systems</a>
         </div>
       </div>
 
       <div hidden class="language-stage" aria-label="Interactive language artwork">
         <div class="language-art" aria-hidden="true"><canvas></canvas></div>
         <div class="language-switch" role="group" aria-label="Choose a language visualization">
-          <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button>
+          <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button><button type="button" aria-pressed="false">Rust</button>
         </div>
+      </div>
+    </section>
+
+    <section class="systems" id="experience" aria-labelledby="systems-heading">
+      <header>
+        <p class="project-type">Engineering practice</p>
+        <h2 id="systems-heading">Inside the systems.</h2>
+        <p>Explore the problems I worked on and follow the path from input to outcome.</p>
+      </header>
+      <div class="system-stories">
+        <details name="engineering-story" open>
+          <summary>Outage response<span aria-hidden="true">↗</span></summary>
+          <div class="system-panel">
+            <p class="system-org">Hyperscal Digital Indonesia</p>
+            <h3>One incident, several field teams.</h3>
+            <p>At Hyperscal I moved case and workforce workflows from Java to Go for the Converge ICT project. Grouping related outage cases helps the field team see which reports belong together.</p>
+            <ol class="signal-path">
+              <li>Related reports</li>
+              <li>Go services</li>
+              <li>Field team</li>
+            </ol>
+            <small>Backend Engineer · Apr 2026 – Present</small>
+          </div>
+        </details>
+        <details name="engineering-story">
+          <summary>Developer tools<span aria-hidden="true">↗</span></summary>
+          <div class="system-panel">
+            <p class="system-org">Superbank</p>
+            <h3>Make a service easier to debug.</h3>
+            <p>I integrated Go APIs into Backstage and used OpenTelemetry to help engineers troubleshoot production services. The developer portal was the front door to the backend work.</p>
+            <ol class="signal-path">
+              <li>Go APIs</li>
+              <li>Backstage</li>
+              <li>Engineer</li>
+            </ol>
+            <small>Backend Engineer Intern · Oct 2025 – Apr 2026</small>
+          </div>
+        </details>
+        <details name="engineering-story">
+          <summary>Video pipelines<span aria-hidden="true">↗</span></summary>
+          <div class="system-panel">
+            <p class="system-org">HIGO</p>
+            <h3>Keep up with the camera.</h3>
+            <p>A retail analytics system has to process video as it arrives. I worked on video ingestion and GPU inference so that the pipeline could keep up with incoming footage.</p>
+            <ol class="signal-path">
+              <li>Video input</li>
+              <li>GPU inference</li>
+              <li>Retail analytics</li>
+            </ol>
+            <small>Machine Learning Engineer Intern · Aug – Oct 2025</small>
+          </div>
+        </details>
+        <details name="engineering-story">
+          <summary>Service design<span aria-hidden="true">↗</span></summary>
+          <div class="system-panel">
+            <p class="system-org">TechyNox</p>
+            <h3>Turn a client workflow into running software.</h3>
+            <p>As lead backend engineer, I translated client requirements into operational workflows, built the Go services behind them, and optimized the PostgreSQL queries they relied on.</p>
+            <ol class="signal-path">
+              <li>Client workflow</li>
+              <li>Go service</li>
+              <li>PostgreSQL</li>
+            </ol>
+            <small>Lead Backend Engineer · Sep 2022 – Jul 2025</small>
+          </div>
+        </details>
+        <details name="engineering-story">
+          <summary>Distributed tracing<span aria-hidden="true">↗</span></summary>
+          <div class="system-panel">
+            <p class="system-org">Bunda Mulia University</p>
+            <h3>Follow a request across service boundaries.</h3>
+            <p>For my computer science thesis I built a Go API and a Flutter dashboard. OpenTelemetry ties the two together so a developer can inspect a failed request and see which operation took the time.</p>
+            <ol class="signal-path">
+              <li>Go API</li>
+              <li>Trace spans</li>
+              <li>Flutter UI</li>
+            </ol>
+            <small>Bachelor of Computer Science · Aug 2022 – Mar 2026</small>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -68,13 +149,13 @@
         </article>
 
         <article data-reveal class="project" aria-labelledby="revtrack-title">
-          <div class="visual fleet-visual">
+          <div class="visual fleet-visual" data-fleet-preview>
             <img src="assets/revauto-command-center.webp" width="1540" height="875" alt="RevAuto Command Center showing a route and two route options on a Jakarta map." decoding="async">
           </div>
           <div class="project-copy">
-            <p class="project-type">Fleet telemetry UI prototype</p>
+            <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
             <h3 id="revtrack-title">RevTrack</h3>
-            <p>Fleet operators need to know where a vehicle was last seen and how old that update is. I built a Flutter app and a Go demo API that make both easy to check.</p>
+            <p>Where was the vehicle last seen, and how fresh is that position? My Flutter mobile prototype answers both questions with a Go telemetry API. Next up is a desktop workspace built with TypeScript and JavaScript.</p>
             <a class="text-link" href="work/revtrack.html">View case study<span class="sr-only"> for RevTrack</span></a>
           </div>
         </article>
@@ -91,6 +172,7 @@
                 <div class="trace-preview-grid trace-axis"><span></span><div><span>0 ms</span><span>120 ms</span><span>240 ms</span></div></div>
               </div>
               <div class="trace-bottom" aria-hidden="true"><span>4 spans</span><span><i></i> 1 error</span></div>
+              <button class="trace-play" hidden type="button">Replay trace <span aria-hidden="true">↻</span></button>
             </div>
           </div>
           <div class="project-copy">
@@ -103,37 +185,7 @@
       </div>
     </section>
 
-    <section class="page-section experience" id="experience" aria-labelledby="experience-heading">
-      <div class="section-heading" data-reveal><h2 id="experience-heading">Experience</h2></div>
-      <ul class="experience-list">
-        <li data-reveal>
-          <div><h3>Hyperscal Digital Indonesia</h3><p class="experience-role">Backend Engineer · Converge ICT project</p></div>
-          <p>Moved case and workforce workflows from Java to production Go services using PostgreSQL, GORM, and Kafka. Helped field teams get related outage cases together.</p>
-          <p class="experience-date"><time datetime="2026-04">Apr 2026</time> – Present</p>
-        </li>
-        <li data-reveal>
-          <div><h3>Superbank</h3><p class="experience-role">Backend Engineer Intern, Platform &amp; Developer Experience</p></div>
-          <p>Integrated Go APIs into Backstage and used OpenTelemetry to help engineers troubleshoot production services.</p>
-          <p class="experience-date"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-04">Apr 2026</time></p>
-        </li>
-        <li data-reveal>
-          <div><h3>HIGO</h3><p class="experience-role">Machine Learning Engineer Intern</p></div>
-          <p>Optimized video ingestion and GPU inference for real-time retail analytics.</p>
-          <p class="experience-date"><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-10">Oct 2025</time></p>
-        </li>
-        <li data-reveal>
-          <div><h3>TechyNox</h3><p class="experience-role">Lead Backend Engineer</p></div>
-          <p>Built Go services, optimized PostgreSQL queries, and turned client requirements into operational workflows.</p>
-          <p class="experience-date"><time datetime="2022-09">Sep 2022</time> – <time datetime="2025-07">Jul 2025</time></p>
-        </li>
-        <li data-reveal>
-          <div><h3>Bunda Mulia University</h3><p class="experience-role">Bachelor of Computer Science</p></div>
-          <p class="experience-date"><time datetime="2022-08">Aug 2022</time> – <time datetime="2026-03">Mar 2026</time></p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="page-section writing-callout" data-reveal aria-labelledby="writing-heading">
+    <section id="notes" class="page-section writing-callout" data-reveal aria-labelledby="writing-heading">
       <div><h2 id="writing-heading">Writing</h2><p>Notes on building and debugging software.</p></div>
       <a class="text-link" href="writing/">View writing</a>
     </section>

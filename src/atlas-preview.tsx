@@ -2,14 +2,22 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import workspace from '../assets/atlas-x-terminal.webp';
 import chartDetail from '../assets/atlas-x-chart-detail.webp';
 
+import routeMap from '../assets/revauto-command-center.webp';
+import dashboard from '../assets/revauto-dashboard.webp';
 import { openImageViewer } from './image-viewer';
 
-const views = [
+const atlasViews = [
   { id: 'workspace', title: 'Workspace', image: workspace, alt: 'Atlas X trading workspace with a watchlist, candlestick chart and order book using demo data.' },
   { id: 'chart', title: 'Chart detail', image: chartDetail, alt: 'Atlas X chart detail with candlesticks and a research panel using demo data.' },
 ];
 
-export function AtlasPreview() {
+const fleetViews = [
+  { id: 'route', title: 'Route map', image: routeMap, alt: 'RevAuto Command Center comparing two Jakarta routes.' },
+  { id: 'vehicle', title: 'Dashboard', image: dashboard, alt: 'RevAuto vehicle dashboard with battery level, tire pressure and the next assignment.' },
+];
+
+export function ProjectPreview({ project }: { project: 'atlas' | 'fleet' }) {
+  const views = project === 'atlas' ? atlasViews : fleetViews;
   const [selected, setSelected] = useState(0);
   const tabList = useRef<HTMLDivElement>(null);
 
@@ -38,15 +46,15 @@ export function AtlasPreview() {
 
   return (
     <div className="atlas-preview">
-      <div className="preview-switch" ref={tabList} role="tablist" aria-label="Atlas X preview" data-active={selected}>
+      <div className="preview-switch" ref={tabList} role="tablist" aria-label={project === 'atlas' ? 'Atlas X preview' : 'RevAuto preview'} data-active={selected}>
         {views.map((view, index) => (
           <button
             key={view.id}
-            id={'atlas-tab-' + view.id}
+            id={project + '-tab-' + view.id}
             type="button"
             role="tab"
             aria-selected={index === selected}
-            aria-controls={'atlas-panel-' + view.id}
+            aria-controls={project + '-panel-' + view.id}
             tabIndex={index === selected ? 0 : -1}
             onClick={() => setSelected(index)}
             onKeyDown={moveTab}
@@ -60,9 +68,9 @@ export function AtlasPreview() {
           <div
             key={view.id}
             className={'atlas-preview-panel' + (index === selected ? ' is-active' : '')}
-            id={'atlas-panel-' + view.id}
+            id={project + '-panel-' + view.id}
             role="tabpanel"
-            aria-labelledby={'atlas-tab-' + view.id}
+            aria-labelledby={project + '-tab-' + view.id}
             aria-hidden={index !== selected}
             tabIndex={index === selected ? 0 : -1}
           >

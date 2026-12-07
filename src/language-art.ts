@@ -1,9 +1,10 @@
-// A projected torus knot. Each language changes the curve and the light on its surface.
+// Paired hemispheres with folded contours and pulses along their surface.
 const finishes = [
   { hue: 216, twist: 2, depth: .57 },
   { hue: 40, twist: 3, depth: .37 },
   { hue: 8, twist: 2, depth: .32 },
   { hue: 266, twist: 3, depth: .59 },
+  { hue: 20, twist: 4, depth: .48 },
 ];
 
 export function mountLanguageArt(stage: HTMLElement) {
@@ -44,33 +45,45 @@ export function mountLanguageArt(stage: HTMLElement) {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    const size = Math.min(w * .265, h * .27);
+    const size = Math.min(w * .31, h * .42);
+    const angle = -.35 + pointer * .42 + Math.sin(phase) * .13;
     const rings = [];
-    for (let n = 0; n < 168; n++) {
-      const a = n / 168 * Math.PI * 2;
-      const path = new Path2D();
-      let z = 0;
-      for (let j = 0; j <= 40; j++) {
-        const b = j / 40 * Math.PI * 2;
-        const winding = a * (5 - twist) + phase;
-        const wave = Math.cos(winding);
-        const r = 1 + depth * wave + .24 * Math.cos(b);
-        const x = r * Math.cos(a * twist);
-        const y = r * Math.sin(a * twist);
-        const lift = depth * Math.sin(winding) + .24 * Math.sin(b);
-        z = y * .74 + lift * .65;
-        const px = w/2 + size * (x + y * .22);
-        const py = h/2 + size * (y * .55 - lift + x * (.24 + pointer * .05));
-        if (j === 0) path.moveTo(px, py); else path.lineTo(px, py);
+    for (const side of [-1, 1]) {
+      for (let i = 1; i < 44; i++) {
+        const lat = Math.PI * i / 44;
+        const path = new Path2D();
+        let pulseX = 0;
+        let pulseY = 0;
+        for (let j = 0; j <= 96; j++) {
+          const t = j * Math.PI / 48;
+          const fold = .07 * Math.sin(t * (4 + twist) + lat * 7 + phase) * Math.sin(lat);
+          const r = Math.sin(lat) * (1 + fold);
+          const x = side * (.56 + .48 * Math.cos(lat));
+          const y = r * Math.cos(t) * (.86 + depth * .15);
+          const z = r * Math.sin(t) * 1.18;
+          const across = x * Math.cos(angle) + z * Math.sin(angle);
+          const away = z * Math.cos(angle) - x * Math.sin(angle);
+          const px = w / 2 + size * (across + y * .12);
+          const py = h / 2 + size * (.74 * y + .52 * away - .12 * across);
+          if (j === 0) path.moveTo(px, py); else path.lineTo(px, py);
+          if (j === Math.floor((i * 7 + phase * 19) % 96)) {
+            pulseX = px;
+            pulseY = py;
+          }
+        }
+        rings.push({path, i, pulseX, pulseY});
       }
-      rings.push({path, z, a});
     }
-    rings.sort((a,b) => a.z-b.z);
-    ctx.lineWidth = 1.65;
+    ctx.lineWidth = Math.max(.85, size / 130);
     for (const ring of rings) {
-      const light = 29 + 18 * Math.sin(ring.a * 3 + phase) + 12 * ring.z;
-      ctx.strokeStyle = 'hsl(' + (hue + ring.z * 15) + ' 75% ' + Math.max(19,light) + '%)';
+      ctx.strokeStyle = 'hsla(' + (hue + ring.i * .55) + ' 76% 42% / .64)';
       ctx.stroke(ring.path);
+      if (ring.i % 7 === 0) {
+        ctx.beginPath();
+        ctx.arc(ring.pulseX, ring.pulseY, size * .015, 0, 2 * Math.PI);
+        ctx.fillStyle = 'hsl(' + hue + ' 85% 29%)';
+        ctx.fill();
+      }
     }
     if (!reduced.matches && energy > 0) frame = requestAnimationFrame(draw);
   }
