@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { RequestDemo } from './request-demo';
 import { ProjectPreview } from './atlas-preview';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
@@ -69,6 +70,21 @@ import { mountLanguageArt } from './language-art';
 const languageStage = document.querySelector<HTMLElement>('.language-stage');
 if (languageStage) mountLanguageArt(languageStage);
 
-import { mountRibbon } from './ribbon-field';
-const ribbon = document.querySelector<HTMLCanvasElement>('.ribbon-field');
-if (ribbon) mountRibbon(ribbon);
+const requestDemo = document.querySelector('[data-request-demo]');
+if (requestDemo) createRoot(requestDemo).render(<RequestDemo />);
+
+const picker = document.querySelector<HTMLElement>('.project-picker');
+if (picker) {
+  const choices = [...picker.querySelectorAll('button')];
+  function selectProject(choice: HTMLButtonElement) {
+    choices.forEach(button => {
+      const selected = button === choice;
+      button.setAttribute('aria-pressed', String(selected));
+      const panel = document.getElementById(button.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !selected;
+    });
+  }
+  choices.forEach(button => button.addEventListener('click', () => selectProject(button)));
+  selectProject(choices[0]);
+  picker.hidden = false;
+}
