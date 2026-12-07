@@ -3,9 +3,11 @@ import { AtlasPreview } from './atlas-preview';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
 import './navigation';
+import { enableCaseImages } from './image-viewer';
 
 const preview = document.querySelector('[data-atlas-preview]');
 if (preview) createRoot(preview).render(<AtlasPreview />);
+enableCaseImages();
 mountReplays();
 mountTrace();
 

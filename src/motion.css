@@ -9,7 +9,7 @@
   inset: 3px auto 3px 0;
   width: var(--nav-width, 0px);
   border-radius: 20px;
-  background: #e9e9e9;
+  background: #eaf0fa;
   opacity: 0;
   pointer-events: none;
   transform: translateX(var(--nav-x, 0px));
@@ -53,7 +53,7 @@
   inset: 0 0 auto auto;
   height: 62%;
   width: 64%;
-  background: radial-gradient(ellipse, #d6d6d659, transparent 67%);
+  background: radial-gradient(ellipse, #91baff90, transparent 67%);
 }
 
 [data-atlas-preview]::before {
@@ -102,7 +102,7 @@
   height: 100%;
   object-fit: contain;
 }
-.hero-figure img, .project .visual img { filter: grayscale(1); }
+
 
 .preview-switch {
   position: relative;
@@ -259,13 +259,13 @@
 ::view-transition-old(root) { animation-duration: 130ms; }
 ::view-transition-new(root) { animation-duration: 300ms; }
 ::view-transition-group(atlas-cover) { animation-duration: 420ms; animation-timing-function: var(--motion-ease); }
-[data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] > img { view-transition-name: atlas-cover; }
+[data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] img { view-transition-name: atlas-cover; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  [data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] > img { view-transition-name: none; }
+  [data-atlas-preview] > img, .atlas-preview-image, [data-atlas-cover] img { view-transition-name: none; }
   .button:active, .button:not(:disabled):hover, .project:hover .visual img, .project:hover .trace-preview, .atlas-preview-panel { transform: none; }
 }
 
@@ -276,4 +276,74 @@
   .hero-ambient i { right: -26%; top: 35%; }
   .hero-ambient i:nth-child(2) { right: -28%; top: 32%; }
   .hero-ambient i:nth-child(3) { right: -32%; top: 28%; }
+}
+
+.atlas-visual {
+  background: radial-gradient(ellipse at 95% 100%, #c6d6f0, transparent 60%),
+    linear-gradient(130deg, #fafbff, #e3e5f7);
+}
+.fleet-visual { background: linear-gradient(145deg, #f4f8fb, #d7e7f4); }
+.trace-visual { background: linear-gradient(145deg, #f8f5fa, #e7e0ed); }
+.preview-switch button[aria-selected="true"], .site-nav a[aria-current] { color: #214b94; }
+.preview-switch::before { border-color: #c1cfeb; }
+.route-marker { background: #2268bd; }
+.candle { color: #68d7c0; }
+.candle.down { color: #ffa494; }
+.trace-preview-grid i, .span-bar i { background: #657bb3; }
+.trace-preview-grid .trace-error, .span-bar .trace-error {
+  background: repeating-linear-gradient(125deg, #954f31 0 3px, #cb825e 3px 5px);
+}
+.atlas-preview-image, .case-zoom { position: relative; }
+.case-zoom {
+  display: grid;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.case-zoom img { width: 100%; }
+.preview-zoom, .case-zoom::after {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  color: #fff;
+  background: #141c2ae8;
+  font: 24px/1 system-ui, sans-serif;
+  cursor: zoom-in;
+}
+.case-zoom::after { content: '⛶'; }
+body:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.image-viewer::backdrop { background: #0b101cec; }
+.image-viewer img { display: block; width: auto; height: auto; max-width: 96vw; max-height: 84dvh; border-radius: 8px; }
+.image-viewer button {
+  display: block;
+  margin: 0 0 8px auto;
+  min-height: 42px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 30px;
+  background: white;
+  color: #17191c;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer[open] { animation: enter-hero 280ms var(--motion-ease) both; }
 }

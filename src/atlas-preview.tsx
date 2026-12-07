@@ -2,6 +2,8 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import workspace from '../assets/atlas-x-terminal.webp';
 import chartDetail from '../assets/atlas-x-chart-detail.webp';
 
+import { openImageViewer } from './image-viewer';
+
 const views = [
   { id: 'workspace', title: 'Workspace', image: workspace, alt: 'Atlas X trading workspace with a watchlist, candlestick chart and order book using demo data.' },
   { id: 'chart', title: 'Chart detail', image: chartDetail, alt: 'Atlas X chart detail with candlesticks and a research panel using demo data.' },
@@ -67,6 +69,13 @@ export function AtlasPreview() {
             <img src={view.image} alt={view.alt} width={1460} height={880} />
           </div>
         ))}
+        <button
+          type="button"
+          className="preview-zoom"
+          aria-label={'Enlarge ' + views[selected].title + ' screenshot'}
+          aria-haspopup="dialog"
+          onClick={() => openImageViewer(views[selected].image, views[selected].alt)}
+        >⛶</button>
       </div>
     </div>
   );
