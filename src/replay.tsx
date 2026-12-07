@@ -132,16 +132,16 @@ function drawFleetMap(canvas: HTMLCanvasElement, index: number) {
     ctx.stroke();
   }
 
-  ctx.fillStyle = '#e6eee7';
+  ctx.fillStyle = '#ededed';
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#cbdccc';
+  ctx.fillStyle = '#dadada';
   ctx.fillRect(width * .29, height * .28, width * .15, height * .25);
   ctx.fillRect(width * .77, height * .53, width * .18, height * .38);
-  line([[51, 0], [49, 19], [53, 37], [46, 55], [52, 76], [51, 100]], '#b5cfd1', 25);
-  for (let x = 8; x < 100; x += 13) line([[x, 0], [x + 5, 100]], '#f6f6ed', 5);
-  for (let y = 12; y < 100; y += 14) line([[0, y], [100, y - 4]], '#f6f6ed', 5);
-  line(fleetRoute, '#8ca799', 7);
-  if (index > 0) line(fleetRoute.slice(0, index + 1), '#2f603e', 7);
+  line([[51, 0], [49, 19], [53, 37], [46, 55], [52, 76], [51, 100]], '#c2c2c2', 25);
+  for (let x = 8; x < 100; x += 13) line([[x, 0], [x + 5, 100]], '#f9f9f9', 5);
+  for (let y = 12; y < 100; y += 14) line([[0, y], [100, y - 4]], '#f9f9f9', 5);
+  line(fleetRoute, '#8e8e8e', 7);
+  if (index > 0) line(fleetRoute.slice(0, index + 1), '#191919', 7);
 }
 
 function mountFleet(card: HTMLElement, controls: HTMLElement, fallback: HTMLElement) {
