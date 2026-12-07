@@ -3,7 +3,7 @@ function enhanceNavigation(nav: HTMLElement) {
   const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
   const mainPage = sections.some(Boolean);
   const checkedLink = links.findIndex((link) => link.getAttribute('aria-current') === 'location');
-  const header = nav.closest('.site-header');
+  const sideRail = matchMedia('(min-width: 801px)');
   const marker = document.createElement('span');
   marker.className = 'nav-marker';
   marker.setAttribute('aria-hidden', 'true');
@@ -19,6 +19,8 @@ function enhanceNavigation(nav: HTMLElement) {
     marker.classList.toggle('is-visible', Boolean(target));
     if (!target) return;
     marker.style.setProperty('--nav-x', target.offsetLeft + 'px');
+    marker.style.setProperty('--nav-y', target.offsetTop + 'px');
+    marker.style.setProperty('--nav-height', target.offsetHeight + 'px');
     marker.style.setProperty('--nav-width', target.offsetWidth + 'px');
   }
 
@@ -39,7 +41,7 @@ function enhanceNavigation(nav: HTMLElement) {
       setSelected(links.length - 1);
       return;
     }
-    const anchorLine = (header?.getBoundingClientRect().height ?? 70) + 44;
+    const anchorLine = sideRail.matches ? 100 : 115;
     const current = sections.reduce((index, section, position) => (
       section && section.getBoundingClientRect().top <= anchorLine ? position : index
     ), -1);

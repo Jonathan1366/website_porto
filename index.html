@@ -28,35 +28,28 @@
   </header>
 
   <main id="main" class="shell">
+    <div class="studio">
     <section class="intro-desk" aria-labelledby="hero-heading">
       <header class="identity">
-        <p class="byline">Backend engineer <span aria-hidden="true">/</span> Jakarta, Indonesia</p>
-        <h1 id="hero-heading">Jonathan Farrel Emanuel</h1>
-        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. At Hyperscal, my production Go services connect outage reports to field teams. My personal projects follow that same path from raw data to a useful screen.</p>
+        <p class="byline">Jakarta, Indonesia</p>
+        <h1 id="hero-heading">Jonathan<br> Farrel<br> <em>Emanuel</em></h1>
+        <p class="role-line">Backend engineer</p>
+        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. At Hyperscal, my production Go services connect outage reports to field teams.</p>
         <div class="identity-links">
           <a href="#work">View selected work <span aria-hidden="true">↓</span></a>
-          <a href="#experience">Explore my experience</a>
+          <a href="#experience">Experience</a>
         </div>
       </header>
-      <div data-request-demo></div>
+
     </section>
 
-    <dl class="profile-strip">
-      <div><dt>Current team</dt><dd>Hyperscal Digital Indonesia</dd></div>
-      <div><dt>Production stack</dt><dd>Go · PostgreSQL · Kafka</dd></div>
-      <div><dt>Education</dt><dd>Computer Science, Bunda Mulia University</dd></div>
-    </dl>
     <section class="page-section" id="work" aria-labelledby="work-heading">
       <div class="section-heading" data-reveal>
         <h2 id="work-heading">Selected work</h2>
-        <p>Explore the product, or open its case study for the implementation.</p>
+
       </div>
       <div class="project-browser">
-        <nav class="project-picker" aria-label="Choose a project" hidden>
-          <button type="button" aria-pressed="true" aria-controls="atlas-project">Atlas X</button>
-          <button type="button" aria-pressed="false" aria-controls="fleet-project">RevTrack</button>
-          <button type="button" aria-pressed="false" aria-controls="trace-project">Observability</button>
-        </nav>
+
         <div class="project-grid">
         <article data-reveal class="project project-featured" id="atlas-project" aria-labelledby="atlas-title">
       <figure class="hero-figure atlas-work">
@@ -107,9 +100,21 @@
           </div>
         </article>
         </div>
+        <nav class="project-picker" aria-label="Choose a project" hidden>
+          <button type="button" aria-pressed="true" aria-controls="atlas-project">Atlas X</button>
+          <button type="button" aria-pressed="false" aria-controls="fleet-project">RevTrack</button>
+          <button type="button" aria-pressed="false" aria-controls="trace-project">Observability</button>
+        </nav>
       </div>
     </section>
 
+    </div>
+    <dl class="profile-strip">
+      <div><dt>Current team</dt><dd>Hyperscal Digital Indonesia</dd></div>
+      <div><dt>Backend stack</dt><dd>Go · PostgreSQL · Kafka</dd></div>
+      <div><dt>Education</dt><dd>Computer Science, Bunda Mulia University</dd></div>
+      <div><dt>Languages</dt><dd>Go, Python, Java, C++ · Exploring Rust</dd></div>
+    </dl>
     <section class="systems" id="experience" aria-labelledby="systems-heading">
       <header>
 
@@ -189,19 +194,6 @@
         </details>
       </div>
     </section>
-
-    <div class="lab-spread">
-      <div class="lab-intro"><h2>When does a signal go stale?</h2><p>A vehicle can stop reporting while its last position stays on the map. Try the same freshness check in five languages, then run a sample to see when its status changes.</p></div>
-      <section hidden class="language-stage" aria-labelledby="lab-heading">
-        <header class="lab-bar"><h2 id="lab-heading">Telemetry lab</h2><span>Sample data</span></header>
-        <div class="language-art" aria-hidden="true"><canvas></canvas><i class="scan-beam"></i></div>
-        <div class="language-switch" role="group" aria-label="Choose a code example">
-          <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button><button type="button" aria-pressed="false">Rust</button>
-        </div>
-        <div class="lab-editor"><p class="source-file"></p><pre><code></code></pre></div>
-        <div class="lab-controls"><button type="button" class="lab-run">Run sample <span aria-hidden="true">↗</span></button><output aria-live="polite"></output></div>
-      </section>
-    </div>
 
     <section id="notes" class="page-section writing-callout" data-reveal aria-labelledby="writing-heading">
       <div><h2 id="writing-heading">Writing</h2><p>Notes on building and debugging software.</p></div>

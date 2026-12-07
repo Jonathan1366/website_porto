@@ -1,5 +1,4 @@
 import { createRoot } from 'react-dom/client';
-import { RequestDemo } from './request-demo';
 import { ProjectPreview } from './atlas-preview';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
@@ -45,33 +44,29 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   });
 }
 
-if (preview instanceof HTMLElement && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-  const stage = preview;
-  let lightFrame = 0;
-
-  stage.addEventListener('pointermove', (event) => {
-    if (lightFrame) window.cancelAnimationFrame(lightFrame);
-    lightFrame = window.requestAnimationFrame(() => {
+const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+document.querySelectorAll<HTMLElement>('.project .visual').forEach(stage => {
+  let frame = 0;
+  stage.addEventListener('pointermove', event => {
+    if (!pointerMotion.matches || frame || event.pointerType === 'touch') return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
       const bounds = stage.getBoundingClientRect();
-      stage.style.setProperty('--light-x', ((event.clientX - bounds.left) * 100 / bounds.width) + '%');
-      stage.style.setProperty('--light-y', ((event.clientY - bounds.top) * 100 / bounds.height) + '%');
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      stage.style.setProperty('--light-x', (x * 100) + '%');
+      stage.style.setProperty('--light-y', (y * 100) + '%');
+      stage.style.setProperty('--tilt-x', ((.5 - y) * 3) + 'deg');
+      stage.style.setProperty('--tilt-y', ((x - .5) * 4) + 'deg');
       stage.dataset.spotlight = '';
     });
   });
-
   stage.addEventListener('pointerleave', () => {
-    if (lightFrame) window.cancelAnimationFrame(lightFrame);
-    lightFrame = 0;
+    cancelAnimationFrame(frame);
+    frame = 0;
     delete stage.dataset.spotlight;
   });
-}
-
-import { mountLanguageArt } from './language-art';
-const languageStage = document.querySelector<HTMLElement>('.language-stage');
-if (languageStage) mountLanguageArt(languageStage);
-
-const requestDemo = document.querySelector('[data-request-demo]');
-if (requestDemo) createRoot(requestDemo).render(<RequestDemo />);
+});
 
 const picker = document.querySelector<HTMLElement>('.project-picker');
 if (picker) {
@@ -85,6 +80,32 @@ if (picker) {
     });
   }
   choices.forEach(button => button.addEventListener('click', () => selectProject(button)));
+  picker.addEventListener('keydown', event => {
+    if (!(event.target instanceof HTMLButtonElement)) return;
+    const index = choices.indexOf(event.target);
+    const offset = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+    if (!offset) return;
+    event.preventDefault();
+    const next = choices[(index + offset + choices.length) % choices.length];
+    next.focus();
+    selectProject(next);
+  });
+
+  const gallery = document.querySelector<HTMLElement>('.project-grid')!;
+  let start: Touch | undefined;
+  gallery.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && !(event.target as HTMLElement).closest('button, a')
+      ? event.touches[0] : undefined;
+  }, { passive: true });
+  gallery.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const index = choices.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    selectProject(choices[(index + (dx < 0 ? 1 : -1) + choices.length) % choices.length]);
+  }, { passive: true });
   selectProject(choices[0]);
   picker.hidden = false;
 }
