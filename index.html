@@ -10,16 +10,17 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="/src/motion.css">
   <link rel="stylesheet" href="/src/editorial.css">
+  <link rel="stylesheet" href="/src/exhibition.css">
   <script type="module" src="/src/main.tsx"></script>
 </head>
-<body>
+<body class="portfolio-index">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#experience"><span aria-hidden="true">◎</span>Systems</a>
         <a href="#work"><span aria-hidden="true">▦</span>Projects</a>
+        <a href="#experience"><span aria-hidden="true">◎</span>Systems</a>
         <a href="#notes"><span aria-hidden="true">≡</span>Notes</a>
         <a href="#resume"><span aria-hidden="true">↗</span>Contact</a>
       </nav>
@@ -30,7 +31,7 @@
     <section class="hero" aria-labelledby="hero-heading">
 
       <div class="hero-copy">
-        <p class="location"><span class="location-pin" aria-hidden="true"></span> Jakarta, Indonesia</p>
+        <p class="location"><span class="prompt-mark" aria-hidden="true">&gt;_</span> Jakarta, Indonesia</p>
         <h1 id="hero-heading">Jonathan <br><span>Farrel Emanuel</span></h1>
         <p class="hero-role">Backend engineer · Full-stack projects</p>
         <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. At Hyperscal, I build production Go services that connect outage reports to field teams. In my own projects, I take the work all the way to the screen.</p>
@@ -40,15 +41,7 @@
         </div>
       </div>
 
-      <section hidden class="language-stage" aria-labelledby="lab-heading">
-        <header class="lab-bar"><h2 id="lab-heading">Telemetry lab</h2><span>Sample data</span></header>
-        <div class="language-art" aria-hidden="true"><canvas></canvas><i class="scan-beam"></i></div>
-        <div class="language-switch" role="group" aria-label="Choose a code example">
-          <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button><button type="button" aria-pressed="false">Rust</button>
-        </div>
-        <div class="lab-editor"><p class="source-file"></p><pre><code></code></pre></div>
-        <div class="lab-controls"><button type="button" class="lab-run">Run sample <span aria-hidden="true">↗</span></button><output aria-live="polite"></output></div>
-      </section>
+      <canvas class="ribbon-field" aria-hidden="true"></canvas>
     </section>
 
     <dl class="profile-strip">
@@ -56,11 +49,68 @@
       <div><dt>Production stack</dt><dd>Go · PostgreSQL · Kafka</dd></div>
       <div><dt>Education</dt><dd>Computer Science, Bunda Mulia University</dd></div>
     </dl>
+    <section class="page-section" id="work" aria-labelledby="work-heading">
+      <div class="section-heading" data-reveal>
+        <h2 id="work-heading">Selected work</h2>
+        <p>Explore the interfaces, then step inside the systems behind them.</p>
+      </div>
+      <div class="project-grid">
+        <article data-reveal class="project project-featured" aria-labelledby="atlas-title">
+      <figure class="hero-figure atlas-work">
+        <div class="visual atlas-visual" data-atlas-preview>
+          <img src="assets/atlas-x-terminal.webp" width="1460" height="880" alt="Atlas X trading terminal with a market watchlist, Bitcoin candlestick chart and recent market activity. Captured using demo market data." fetchpriority="high">
+        </div>
+      </figure>
+          <div class="project-copy">
+            <p class="project-type">Trading terminal prototype</p>
+            <h3 id="atlas-title">Atlas X</h3>
+            <p>I wanted to follow a market move without switching tabs. I built a terminal that brings the chart and recent activity together. You can replay a sample Bitcoin session in the case study.</p>
+            <a class="text-link" href="work/atlas-x.html">View case study<span class="sr-only"> for Atlas X</span></a>
+          </div>
+        </article>
+
+        <article data-reveal class="project" aria-labelledby="revtrack-title">
+          <div class="visual fleet-visual" data-fleet-preview>
+            <img src="assets/revauto-command-center.webp" width="1540" height="875" alt="RevAuto Command Center showing a route and two route options on a Jakarta map." decoding="async">
+          </div>
+          <div class="project-copy">
+            <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
+            <h3 id="revtrack-title">RevTrack</h3>
+            <p>Where was the vehicle last seen, and how fresh is that position? My Flutter mobile prototype answers both questions with a Go telemetry API. Next up is a desktop workspace built with TypeScript and JavaScript.</p>
+            <a class="text-link" href="work/revtrack.html">View case study<span class="sr-only"> for RevTrack</span></a>
+          </div>
+        </article>
+
+        <article data-reveal class="project" aria-labelledby="observe-title">
+          <div class="visual trace-visual">
+            <div class="trace-preview" role="img" aria-label="Example trace timeline with four spans and a failed FetchPrice span.">
+              <div class="trace-top" aria-hidden="true"><strong>Trace timeline</strong><span>Sample trace</span></div>
+              <div class="trace-preview-body" aria-hidden="true">
+                <div class="trace-preview-grid"><span>GET /market/snapshot</span><div><i style="--start: 0%; --length: 100%"></i></div></div>
+                <div class="trace-preview-grid"><span>Arthur API</span><div><i style="--start: 7%; --length: 87%"></i></div></div>
+                <div class="trace-preview-grid"><span>FetchPrice</span><div><i class="trace-error" style="--start: 19%; --length: 61%"></i></div></div>
+                <div class="trace-preview-grid"><span>ComputeRSI</span><div><i style="--start: 75%; --length: 15%"></i></div></div>
+                <div class="trace-preview-grid trace-axis"><span></span><div><span>0 ms</span><span>120 ms</span><span>240 ms</span></div></div>
+              </div>
+              <div class="trace-bottom" aria-hidden="true"><span>4 spans</span><span><i></i> 1 error</span></div>
+              <button class="trace-play" hidden type="button">Replay trace <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="project-type">Bachelor’s thesis</p>
+            <h3 id="observe-title">AI-Assisted Observability Platform</h3>
+            <p>A request can fail several services away from where it started. For my thesis, I built a Go API and Flutter dashboard that use OpenTelemetry traces to show where things went wrong.</p>
+            <a class="text-link" href="work/observability.html">View case study<span class="sr-only"> for AI-Assisted Observability Platform</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="systems" id="experience" aria-labelledby="systems-heading">
       <header>
-        <p class="project-type">Engineering practice</p>
-        <h2 id="systems-heading">Inside the systems.</h2>
-        <p>Explore the problems I worked on and follow the path from input to outcome.</p>
+
+        <h2 id="systems-heading">Engineering in practice.</h2>
+        <p>From client workflows at TechyNox to outage response at Hyperscal. Open a problem to see my role and the systems involved.</p>
       </header>
       <div class="system-stories">
         <details name="engineering-story" open>
@@ -136,62 +186,18 @@
       </div>
     </section>
 
-    <section class="page-section" id="work" aria-labelledby="work-heading">
-      <div class="section-heading" data-reveal>
-        <h2 id="work-heading">Selected work</h2>
-        <p>Trading systems, fleet telemetry, and distributed tracing.</p>
-      </div>
-      <div class="project-grid">
-        <article data-reveal class="project project-featured" aria-labelledby="atlas-title">
-      <figure class="hero-figure atlas-work">
-        <div class="visual atlas-visual" data-atlas-preview>
-          <img src="assets/atlas-x-terminal.webp" width="1460" height="880" alt="Atlas X trading terminal with a market watchlist, Bitcoin candlestick chart and recent market activity. Captured using demo market data." fetchpriority="high">
+    <div class="lab-spread">
+      <div class="lab-intro"><h2>When does a signal go stale?</h2><p>A vehicle can stop reporting while its last position stays on the map. Try the same freshness check in five languages, then run a sample to see when its status changes.</p></div>
+      <section hidden class="language-stage" aria-labelledby="lab-heading">
+        <header class="lab-bar"><h2 id="lab-heading">Telemetry lab</h2><span>Sample data</span></header>
+        <div class="language-art" aria-hidden="true"><canvas></canvas><i class="scan-beam"></i></div>
+        <div class="language-switch" role="group" aria-label="Choose a code example">
+          <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button><button type="button" aria-pressed="false">Rust</button>
         </div>
-      </figure>
-          <div class="project-copy">
-            <p class="project-type">Trading terminal prototype</p>
-            <h3 id="atlas-title">Atlas X</h3>
-            <p>I wanted to follow a market move without switching tabs. I built a terminal that brings the chart and recent activity together. You can replay a sample Bitcoin session in the case study.</p>
-            <a class="text-link" href="work/atlas-x.html">View case study<span class="sr-only"> for Atlas X</span></a>
-          </div>
-        </article>
-
-        <article data-reveal class="project" aria-labelledby="revtrack-title">
-          <div class="visual fleet-visual" data-fleet-preview>
-            <img src="assets/revauto-command-center.webp" width="1540" height="875" alt="RevAuto Command Center showing a route and two route options on a Jakarta map." decoding="async">
-          </div>
-          <div class="project-copy">
-            <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
-            <h3 id="revtrack-title">RevTrack</h3>
-            <p>Where was the vehicle last seen, and how fresh is that position? My Flutter mobile prototype answers both questions with a Go telemetry API. Next up is a desktop workspace built with TypeScript and JavaScript.</p>
-            <a class="text-link" href="work/revtrack.html">View case study<span class="sr-only"> for RevTrack</span></a>
-          </div>
-        </article>
-
-        <article data-reveal class="project" aria-labelledby="observe-title">
-          <div class="visual trace-visual">
-            <div class="trace-preview" role="img" aria-label="Example trace timeline with four spans and a failed FetchPrice span.">
-              <div class="trace-top" aria-hidden="true"><strong>Trace timeline</strong><span>Sample trace</span></div>
-              <div class="trace-preview-body" aria-hidden="true">
-                <div class="trace-preview-grid"><span>GET /market/snapshot</span><div><i style="--start: 0%; --length: 100%"></i></div></div>
-                <div class="trace-preview-grid"><span>Arthur API</span><div><i style="--start: 7%; --length: 87%"></i></div></div>
-                <div class="trace-preview-grid"><span>FetchPrice</span><div><i class="trace-error" style="--start: 19%; --length: 61%"></i></div></div>
-                <div class="trace-preview-grid"><span>ComputeRSI</span><div><i style="--start: 75%; --length: 15%"></i></div></div>
-                <div class="trace-preview-grid trace-axis"><span></span><div><span>0 ms</span><span>120 ms</span><span>240 ms</span></div></div>
-              </div>
-              <div class="trace-bottom" aria-hidden="true"><span>4 spans</span><span><i></i> 1 error</span></div>
-              <button class="trace-play" hidden type="button">Replay trace <span aria-hidden="true">↻</span></button>
-            </div>
-          </div>
-          <div class="project-copy">
-            <p class="project-type">Bachelor’s thesis</p>
-            <h3 id="observe-title">AI-Assisted Observability Platform</h3>
-            <p>A request can fail several services away from where it started. For my thesis, I built a Go API and Flutter dashboard that use OpenTelemetry traces to show where things went wrong.</p>
-            <a class="text-link" href="work/observability.html">View case study<span class="sr-only"> for AI-Assisted Observability Platform</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="lab-editor"><p class="source-file"></p><pre><code></code></pre></div>
+        <div class="lab-controls"><button type="button" class="lab-run">Run sample <span aria-hidden="true">↗</span></button><output aria-live="polite"></output></div>
+      </section>
+    </div>
 
     <section id="notes" class="page-section writing-callout" data-reveal aria-labelledby="writing-heading">
       <div><h2 id="writing-heading">Writing</h2><p>Notes on building and debugging software.</p></div>

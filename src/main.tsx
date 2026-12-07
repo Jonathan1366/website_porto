@@ -68,3 +68,7 @@ if (preview instanceof HTMLElement && window.matchMedia('(hover: hover) and (poi
 import { mountLanguageArt } from './language-art';
 const languageStage = document.querySelector<HTMLElement>('.language-stage');
 if (languageStage) mountLanguageArt(languageStage);
+
+import { mountRibbon } from './ribbon-field';
+const ribbon = document.querySelector<HTMLCanvasElement>('.ribbon-field');
+if (ribbon) mountRibbon(ribbon);
