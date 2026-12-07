@@ -29,32 +29,24 @@
 
   <main id="main" class="shell">
 
-    <section class="intro-desk" aria-labelledby="hero-heading">
+    <section class="core-scene" aria-labelledby="hero-heading">
+      <div class="scene-field" aria-hidden="true"><canvas></canvas></div>
       <header class="identity">
-        <p class="byline">Jonathan Farrel Emanuel <span aria-hidden="true">/</span> Jakarta, Indonesia</p>
-        <h1 id="hero-heading"><span>I’m a backend</span> <span>engineer<span class="cursor-mark" aria-hidden="true">_</span></span></h1>
-        <p class="hero-intro">I’ve spent nearly four years building backend software. At Hyperscal, I write Go services that turn outage reports into work that field teams can act on.</p>
-        <div class="identity-links">
-          <a href="#work">Explore projects <span aria-hidden="true">↘</span></a>
-          <a href="#experience">My experience</a>
-        </div>
+        <p class="byline">Backend engineer <span>/</span> Jakarta, Indonesia</p>
+        <h1 id="hero-heading">Jonathan<br><em>Farrel Emanuel.</em></h1>
+        <p class="hero-intro">I’ve spent nearly four years building backend software. Most days I work in Go, connecting services, untangling data, and making things easier for the people on the other side of the screen.</p>
+        <div class="identity-links"><a href="#work">Explore my work <span aria-hidden="true">↓</span></a><a href="#experience">Experience</a></div>
       </header>
-      <figure class="system-map" data-system-map aria-labelledby="map-heading">
-        <figcaption class="map-header">
-          <div><p class="map-kicker"><span aria-hidden="true">⌁</span> Systems in motion</p><h2 id="map-heading">From report to response</h2></div>
-          <button type="button" class="map-play" hidden>Play flow</button>
-        </figcaption>
-        <div class="map-circuit" aria-hidden="true"><i></i><i></i><i></i></div>
-        <ol class="map-path">
-          <li><button type="button" data-stage="0" disabled><span aria-hidden="true">↳</span><strong>Ingest</strong><small>Outage reports</small></button></li>
-          <li><button type="button" data-stage="1" disabled><span aria-hidden="true">{ }</span><strong>Correlate</strong><small>Go service</small></button></li>
-          <li><button type="button" data-stage="2" disabled><span aria-hidden="true">↗</span><strong>Dispatch</strong><small>Field workflow</small></button></li>
-        </ol>
-        <div class="map-readout">
-          <code aria-hidden="true">report → incident → team</code>
-          <p>A simplified view of how related outage reports reach field teams.</p>
-        </div>
-      </figure>
+      <button class="scene-play" type="button" hidden aria-label="Pause background animation">Pause motion</button>
+    </section>
+
+    <section class="work-index" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <ul>
+        <li><a href="work/atlas-x.html"><strong>Atlas X</strong><span>Trading terminal</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="work/revtrack.html"><strong>RevTrack &amp; RevAuto</strong><span>Fleet operations</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="work/observability.html"><strong>Observability Platform</strong><span>Distributed tracing</span><i aria-hidden="true">↗</i></a></li>
+      </ul>
     </section>
 
     <section class="stack-strip" data-reveal aria-labelledby="stack-heading">
@@ -73,71 +65,6 @@
         <li><img src="assets/tech/flutter.svg" width="24" height="24" alt=""><span>Flutter</span></li>
         <li><img src="assets/tech/rust.svg" width="24" height="24" alt=""><span>Rust <small>Exploring</small></span></li>
       </ul>
-    </section>
-
-    <section class="page-section" id="work" aria-labelledby="work-heading">
-      <div class="section-heading" data-reveal>
-        <h2 id="work-heading">Projects</h2>
-
-      </div>
-      <div class="project-browser">
-
-        <div class="project-grid">
-        <article data-reveal class="project project-featured" id="atlas-project" aria-labelledby="atlas-title">
-      <figure class="hero-figure atlas-work">
-        <div class="visual atlas-visual" data-atlas-preview>
-          <img src="assets/atlas-x-terminal.webp" width="1460" height="880" alt="Atlas X trading terminal with a market watchlist, Bitcoin candlestick chart and recent market activity. Captured using demo market data." fetchpriority="high">
-        </div>
-      </figure>
-          <div class="project-copy">
-            <p class="project-type">Trading terminal prototype</p>
-            <h3 id="atlas-title">Atlas X</h3>
-            <p>I built a React terminal and a Node.js gateway that brings the chart, live trades, and watchlist into one workspace. The case study includes a Bitcoin market replay.</p>
-            <a class="text-link" href="work/atlas-x.html">View case study<span class="sr-only"> for Atlas X</span></a>
-          </div>
-        </article>
-
-        <article data-reveal class="project" id="fleet-project" aria-labelledby="revtrack-title">
-          <div class="visual fleet-visual" data-fleet-preview>
-            <img src="assets/revauto-command-center.webp" width="1540" height="875" alt="RevAuto Command Center showing a route and two route options on a Jakarta map." decoding="async">
-          </div>
-          <div class="project-copy">
-            <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
-            <h3 id="revtrack-title">RevTrack</h3>
-            <p>Where was the vehicle last seen, and how fresh is that position? I built the RevAuto fleet portal in Next.js and TypeScript, then used Go and Flutter in RevTrack to prototype GPS replay.</p>
-            <a class="text-link" href="work/revtrack.html">View case study<span class="sr-only"> for RevTrack</span></a>
-          </div>
-        </article>
-
-        <article data-reveal class="project" id="trace-project" aria-labelledby="observe-title">
-          <div class="visual trace-visual">
-            <div class="trace-preview" role="group" aria-label="Example trace timeline with four spans and a failed FetchPrice span.">
-              <div class="trace-top" aria-hidden="true"><strong>Trace timeline</strong><span>Sample trace</span></div>
-              <div class="trace-preview-body" aria-hidden="true">
-                <div class="trace-preview-grid"><span>GET /market/snapshot</span><div><i style="--start: 0%; --length: 100%"></i></div></div>
-                <div class="trace-preview-grid"><span>Arthur API</span><div><i style="--start: 7%; --length: 87%"></i></div></div>
-                <div class="trace-preview-grid"><span>FetchPrice</span><div><i class="trace-error" style="--start: 19%; --length: 61%"></i></div></div>
-                <div class="trace-preview-grid"><span>ComputeRSI</span><div><i style="--start: 75%; --length: 15%"></i></div></div>
-                <div class="trace-preview-grid trace-axis"><span></span><div><span>0 ms</span><span>120 ms</span><span>240 ms</span></div></div>
-              </div>
-              <div class="trace-bottom" aria-hidden="true"><span>4 spans</span><span><i></i> 1 error</span></div>
-              <button class="trace-play" hidden type="button">Replay trace <span aria-hidden="true">↻</span></button>
-            </div>
-          </div>
-          <div class="project-copy">
-            <p class="project-type">Bachelor’s thesis</p>
-            <h3 id="observe-title">AI-Assisted Observability Platform</h3>
-            <p>A request can fail several services away from where it started. For my thesis, I built a Go API and Flutter dashboard that use OpenTelemetry traces to show where things went wrong.</p>
-            <a class="text-link" href="work/observability.html">View case study<span class="sr-only"> for AI-Assisted Observability Platform</span></a>
-          </div>
-        </article>
-        </div>
-        <nav class="project-picker" aria-label="Choose a project" hidden>
-          <button type="button" aria-pressed="true" aria-controls="atlas-project">Atlas X</button>
-          <button type="button" aria-pressed="false" aria-controls="fleet-project">RevTrack</button>
-          <button type="button" aria-pressed="false" aria-controls="trace-project">Observability</button>
-        </nav>
-      </div>
     </section>
 
     <section class="systems" id="experience" aria-labelledby="systems-heading">
