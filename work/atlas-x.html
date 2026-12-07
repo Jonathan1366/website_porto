@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A single workspace to review market moves, read the chart, and inspect recent activity without losing your place.">
+  <meta name="theme-color" content="#F5F3EE">
+  <title>Atlas X — Jonathan Farrel Emanuel</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../demos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../#work" aria-current="location">Work</a>
+        <a href="../#experience">Experience</a>
+        <a class="nav-resume" href="../#resume">Résumé</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell subpage">
+<a class="text-link" href="../#work">Back to selected work</a>
+    <header class="case-intro">
+      <p class="project-type">Trading terminal prototype</p>
+      <h1>Atlas X</h1>
+      <p>A single workspace to review market moves, read the chart, and inspect recent activity without losing your place.</p>
+    </header>
+    <figure class="case-figure">
+      <img src="../assets/atlas-x-terminal.webp" width="1460" height="880" alt="The Atlas X terminal showing market prices, chart studies, and an order book rendered with demo market data." fetchpriority="high">
+      <figcaption>Atlas X trade workspace captured with synthetic market data.</figcaption>
+    </figure>
+
+    <section class="case-section" aria-labelledby="contribution-heading">
+      <h2 id="contribution-heading">What I built</h2>
+      <p>I built the terminal in React and TypeScript, bringing a market list, candlestick chart, and recent trade activity into one view.</p>
+      <p>The Node.js gateway serves the built app alongside a REST proxy and a WebSocket bridge for public market data. The UI uses HTTP for candle history and public WebSocket subscriptions to update the latest candle and trade views.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="market-replay-heading">
+      <h2 id="market-replay-heading">Replay a market session</h2>
+      <p>Play the chart or scrub through a synthetic three-hour BTC/USD session.</p>
+      <div class="demo-card" data-replay="market">
+        <div class="market">
+          <div class="market-top"><span class="market-brand"><i class="atlas-mark" aria-hidden="true"></i> ATLAS X</span><span class="demo-badge">Demo data</span></div>
+          <div class="market-main">
+            <div class="market-quote">
+              <div><span class="market-symbol">BTC / USD</span><strong data-market-price>$67,432.80</strong></div>
+            </div>
+            <div class="market-graph" role="img" aria-label="Demo Bitcoin candlestick chart between 65,000 and 68,000 US dollars.">
+              <div class="market-candles">
+              <i class="candle" data-close="65610.00" style="--low: 12.87%; --wick: 8.90%; --open: 14.00%; --body: 6.33%"></i>
+              <i class="candle" data-close="65745.00" style="--low: 18.57%; --wick: 8.27%; --open: 20.33%; --body: 4.50%"></i>
+              <i class="candle" data-close="65900.00" style="--low: 22.43%; --wick: 10.13%; --open: 24.83%; --body: 5.17%"></i>
+              <i class="candle down" data-close="65810.00" style="--low: 23.97%; --wick: 9.17%; --open: 27.00%; --body: 3.00%"></i>
+              <i class="candle" data-close="66060.00" style="--low: 23.33%; --wick: 15.70%; --open: 27.00%; --body: 8.33%"></i>
+              <i class="candle" data-close="66200.00" style="--low: 34.20%; --wick: 10.07%; --open: 35.33%; --body: 4.67%"></i>
+              <i class="candle down" data-close="66145.00" style="--low: 36.40%; --wick: 5.03%; --open: 38.17%; --body: 1.83%"></i>
+              <i class="candle" data-close="66340.00" style="--low: 35.77%; --wick: 10.90%; --open: 38.17%; --body: 6.50%"></i>
+              <i class="candle down" data-close="66090.00" style="--low: 33.30%; --wick: 13.93%; --open: 36.33%; --body: 8.33%"></i>
+              <i class="candle down" data-close="65960.00" style="--low: 28.33%; --wick: 11.13%; --open: 32.00%; --body: 4.33%"></i>
+              <i class="candle" data-close="66190.00" style="--low: 30.87%; --wick: 12.50%; --open: 32.00%; --body: 7.67%"></i>
+              <i class="candle" data-close="66395.00" style="--low: 37.90%; --wick: 12.87%; --open: 39.67%; --body: 6.83%"></i>
+              <i class="candle" data-close="66680.00" style="--low: 44.10%; --wick: 13.33%; --open: 46.50%; --body: 9.50%"></i>
+              <i class="candle down" data-close="66530.00" style="--low: 47.97%; --wick: 10.03%; --open: 51.00%; --body: 5.00%"></i>
+              <i class="candle" data-close="66700.00" style="--low: 47.33%; --wick: 11.90%; --open: 51.00%; --body: 5.67%"></i>
+              <i class="candle" data-close="66990.00" style="--low: 55.53%; --wick: 13.93%; --open: 56.67%; --body: 9.67%"></i>
+              <i class="candle" data-close="67120.00" style="--low: 64.57%; --wick: 9.80%; --open: 66.33%; --body: 4.33%"></i>
+              <i class="candle down" data-close="66915.00" style="--low: 61.43%; --wick: 13.50%; --open: 63.83%; --body: 6.83%"></i>
+              <i class="candle" data-close="67090.00" style="--low: 60.80%; --wick: 10.30%; --open: 63.83%; --body: 5.83%"></i>
+              <i class="candle" data-close="67480.00" style="--low: 66.00%; --wick: 18.67%; --open: 69.67%; --body: 13.00%"></i>
+              <i class="candle down" data-close="67340.00" style="--low: 76.87%; --wick: 8.37%; --open: 78.00%; --body: 4.67%"></i>
+              <i class="candle down" data-close="67250.00" style="--low: 73.23%; --wick: 7.90%; --open: 75.00%; --body: 3.00%"></i>
+              <i class="candle" data-close="67560.00" style="--low: 72.60%; --wick: 16.43%; --open: 75.00%; --body: 10.33%"></i>
+              <i class="candle down" data-close="67490.00" style="--low: 79.97%; --wick: 9.63%; --open: 83.00%; --body: 2.33%"></i>
+              <i class="candle down" data-close="67432.80" style="--low: 77.43%; --wick: 7.01%; --open: 81.09%; --body: 1.91%"></i>
+            </div>
+              <div class="market-axis"><span>68,000</span><span>67,000</span><span>66,000</span><span>65,000</span></div>
+            </div>
+            <div class="market-time" aria-hidden="true"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
+          </div>
+        </div>
+        <div class="demo-controls" hidden>
+          <button type="button" class="button primary" data-play>Play replay</button>
+          <label class="sr-only" for="market-position">Market replay position</label>
+          <input id="market-position" class="demo-scrubber" type="range" min="0" max="24" value="24" data-position>
+          <time class="demo-time" data-time datetime="12:00:00">12:00:00 UTC</time>
+        </div>
+        <p class="demo-unavailable" data-replay-fallback>Enable JavaScript to replay the chart.</p>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Case studies">
+      <a class="text-link" href="../#work">All selected work</a>
+      <a class="text-link" href="revtrack.html">Next project · RevTrack</a>
+    </nav>
+  </main>
+  <footer class="site-footer subpage-footer">
+    <div class="shell footer-inner">
+      <div><h2>Get in touch</h2><a class="text-link footer-email" href="mailto:jonathanfarelemanuel@gmail.com">jonathanfarelemanuel@gmail.com</a></div>
+      <nav aria-label="Contact and profiles">
+        <a href="https://www.linkedin.com/in/jonathanfarrel/">LinkedIn</a>
+        <a href="https://github.com/Jonathan1366">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

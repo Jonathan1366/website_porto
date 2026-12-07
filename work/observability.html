@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When a request passes through several services, a single error message rarely tells an engineer which step failed.">
+  <meta name="theme-color" content="#F5F3EE">
+  <title>AI-Assisted Observability Platform — Jonathan Farrel Emanuel</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../demos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../#work" aria-current="location">Work</a>
+        <a href="../#experience">Experience</a>
+        <a class="nav-resume" href="../#resume">Résumé</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell subpage">
+<a class="text-link" href="../#work">Back to selected work</a>
+    <header class="case-intro">
+      <p class="project-type">Bachelor’s thesis</p>
+      <h1>AI-Assisted Observability Platform</h1>
+      <p>When a request passes through several services, a single error message rarely tells an engineer which step failed.</p>
+    </header>
+<section class="case-section" aria-labelledby="contribution-heading">
+      <h2 id="contribution-heading">What I built</h2>
+      <p>I instrumented the Go services with OpenTelemetry and built a Go API that queries Jaeger for traces. A Flutter dashboard presents the operations that made up a request, called spans, alongside timing and error status.</p>
+      <ol class="architecture" aria-label="How a trace reaches the dashboard">
+        <li>1. OpenTelemetry instruments requests in Go</li>
+        <li>2. The collector exports spans to Jaeger</li>
+        <li>3. The Go API serves trace data to Flutter</li>
+      </ol>
+      <a class="text-link" href="https://github.com/Jonathan1366/observe-system">View observe-system source</a>
+    </section>
+
+    <section class="case-section" aria-labelledby="trace-heading">
+      <h2 id="trace-heading">Find the failing span</h2>
+      <p>This synthetic request crossed the observability gateway and the Arthur demo API. Select a span to see what that operation did.</p>
+      <div class="demo-card trace-demo">
+        <div class="trace-trace-id"><code>Trace ID 7ea89b51d079167dd3e158be92a6015b</code><span>Sample trace · 1 failed span</span></div>
+        <ul class="trace-table">
+          <li><button class="trace-row" type="button" disabled aria-pressed="false" data-span-detail="The Go gateway received the request and passed it to the demo Arthur API."><span class="span-name">GET /market/snapshot<br><small>observe-platform · gateway</small></span><span class="span-bar" aria-hidden="true"><i style="--start: 0%; --length: 100%"></i></span><span class="span-duration">240 ms</span></button></li>
+          <li><button class="trace-row" type="button" disabled aria-pressed="false" data-span-detail="The Arthur demo API fetched a price and calculated an indicator as part of the same request."><span class="span-name">GET /market/snapshot<br><small>arthur-api · server</small></span><span class="span-bar" aria-hidden="true"><i style="--start: 7%; --length: 87%"></i></span><span class="span-duration">210 ms</span></button></li>
+          <li><button class="trace-row" type="button" disabled aria-pressed="true" data-span-detail="The upstream price request timed out. This operation accounted for 146 ms of the 240 ms request."><span class="span-name">binance.FetchPrice<br><small class="trace-failed">arthur-api · failed</small></span><span class="span-bar" aria-hidden="true"><i class="trace-error" style="--start: 19%; --length: 61%"></i></span><span class="span-duration">146 ms</span></button></li>
+          <li><button class="trace-row" type="button" disabled aria-pressed="false" data-span-detail="The indicator calculation finished in 36 ms. Its span recorded no error."><span class="span-name">indicator.ComputeRSI<br><small>arthur-api · calculation</small></span><span class="span-bar" aria-hidden="true"><i style="--start: 75%; --length: 15%"></i></span><span class="span-duration">36 ms</span></button></li>
+        </ul>
+        <div class="span-detail" aria-live="polite">
+          <h3 data-span-title>binance.FetchPrice</h3>
+          <p data-span-text>The upstream price request timed out. This operation accounted for 146 ms of the 240 ms request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="diagnosis-heading">
+      <h2 id="diagnosis-heading">Evaluate a suggested diagnosis</h2>
+      <p>The Go API can ask Gemini through OpenRouter for possible causes and next checks. An illustrative suggestion for this sample would be to compare upstream timeout rates and inspect logs for the same trace ID before changing the service’s timeout.</p>
+    </section>
+
+    <nav class="case-pager" aria-label="Case studies">
+      <a class="text-link" href="revtrack.html">Previous project · RevTrack</a>
+      <a class="text-link" href="../#work">All selected work</a>
+    </nav>
+  </main>
+  <footer class="site-footer subpage-footer">
+    <div class="shell footer-inner">
+      <div><h2>Get in touch</h2><a class="text-link footer-email" href="mailto:jonathanfarelemanuel@gmail.com">jonathanfarelemanuel@gmail.com</a></div>
+      <nav aria-label="Contact and profiles">
+        <a href="https://www.linkedin.com/in/jonathanfarrel/">LinkedIn</a>
+        <a href="https://github.com/Jonathan1366">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
