@@ -8,7 +8,8 @@
   <title>RevTrack — Jonathan Farrel Emanuel</title>
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../styles.css">
-  <script src="../demos.js" defer></script>
+  <link rel="stylesheet" href="/src/motion.css">
+  <script type="module" src="/src/main.tsx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
       <figcaption>RevAuto Command Center showing a route preview in Jakarta.</figcaption>
     </figure>
 
-    <section class="case-section" aria-labelledby="contribution-heading">
+    <section class="case-section" data-reveal aria-labelledby="contribution-heading">
       <h2 id="contribution-heading">What I built</h2>
       <p>I built the Flutter fleet screens and a Go demo API backed by simulated telemetry. The prototype brings fleet status, last reported positions, and vehicle details into one workspace.</p>
       <p>The RevAuto Command Center shows how a route can be previewed from the same operational context. The portfolio replay below uses a separate simulated trip and clearly marks when a unit stops sending updates.</p>
@@ -45,13 +46,14 @@
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="route-replay-heading">
+    <section class="case-section" data-reveal aria-labelledby="route-replay-heading">
       <h2 id="route-replay-heading">Replay a fleet route</h2>
       <p>Follow a simulated vehicle and see how the latest position stays visible when telemetry stops.</p>
       <div class="demo-card" data-replay="fleet">
         <div class="route-layout">
           <div class="route-map">
             <canvas width="640" height="300" role="img" aria-label="Schematic route from the depot to a field checkpoint. The current vehicle position is listed beside the map."></canvas>
+            <span class="route-marker" aria-hidden="true" hidden></span>
             <span class="route-map-label">Simulated route</span>
           </div>
           <div class="route-info">
@@ -63,17 +65,12 @@
             </dl>
           </div>
         </div>
-        <div class="demo-controls" hidden>
-          <button type="button" class="button primary" data-play>Play replay</button>
-          <label class="sr-only" for="route-position">Route replay position</label>
-          <input id="route-position" class="demo-scrubber" type="range" min="0" max="12" value="0" data-position>
-          <time class="demo-time" data-time datetime="09:20:00">09:20:00 WIB</time>
-        </div>
+        <div class="demo-controls" hidden></div>
         <p class="demo-unavailable" data-replay-fallback>Enable JavaScript to replay the route.</p>
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="flutter-heading">
+    <section class="case-section" data-reveal aria-labelledby="flutter-heading">
       <h2 id="flutter-heading">Driver operations dashboard</h2>
       <figure class="case-figure">
         <img src="../assets/revauto-dashboard.webp" width="1300" height="739" alt="RevAuto operations dashboard with a selected vehicle, sample battery and tire readings, and the next scheduled route." loading="lazy">

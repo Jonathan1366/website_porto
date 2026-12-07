@@ -8,6 +8,8 @@
   <title>Jonathan Farrel Emanuel — Backend Software Engineer</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/src/motion.css">
+  <script type="module" src="/src/main.tsx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +38,7 @@
       </div>
 
       <figure class="hero-figure">
-        <div class="visual atlas-visual">
+        <div class="visual atlas-visual" data-atlas-preview>
           <img src="assets/atlas-x-terminal.webp" width="1460" height="880" alt="Atlas X trading terminal with a market watchlist, Bitcoin candlestick chart and recent market activity. Captured using demo market data." fetchpriority="high">
         </div>
         <figcaption>
@@ -47,12 +49,12 @@
     </section>
 
     <section class="page-section" id="work" aria-labelledby="work-heading">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal>
         <h2 id="work-heading">Selected work</h2>
         <p>Personal projects and undergraduate research.</p>
       </div>
       <div class="project-grid">
-        <article class="project project-featured" aria-labelledby="atlas-title">
+        <article data-reveal class="project project-featured" aria-labelledby="atlas-title">
           <div class="visual atlas-visual atlas-work">
             <img src="assets/atlas-x-chart-detail.webp" width="1045" height="555" alt="Detail of the original Atlas X candlestick chart, study controls, and research panel with demo data." decoding="async">
           </div>
@@ -64,7 +66,7 @@
           </div>
         </article>
 
-        <article class="project" aria-labelledby="revtrack-title">
+        <article data-reveal class="project" aria-labelledby="revtrack-title">
           <div class="visual fleet-visual">
             <img src="assets/revauto-command-center.webp" width="1540" height="875" alt="RevAuto Command Center showing a route and two route options on a Jakarta map." decoding="async">
           </div>
@@ -76,7 +78,7 @@
           </div>
         </article>
 
-        <article class="project" aria-labelledby="observe-title">
+        <article data-reveal class="project" aria-labelledby="observe-title">
           <div class="visual trace-visual">
             <div class="trace-preview" role="img" aria-label="Example trace timeline with four spans and a failed FetchPrice span.">
               <div class="trace-top" aria-hidden="true"><strong>Trace timeline</strong><span>Sample trace</span></div>
@@ -101,36 +103,36 @@
     </section>
 
     <section class="page-section experience" id="experience" aria-labelledby="experience-heading">
-      <div class="section-heading"><h2 id="experience-heading">Experience</h2></div>
+      <div class="section-heading" data-reveal><h2 id="experience-heading">Experience</h2></div>
       <ul class="experience-list">
-        <li>
+        <li data-reveal>
           <div><h3>Hyperscal Digital Indonesia</h3><p class="experience-role">Backend Engineer · Converge ICT project</p></div>
           <p>Moved case and workforce workflows from Java to production Go services using PostgreSQL, GORM, and Kafka. Helped field teams get related outage cases together.</p>
           <p class="experience-date"><time datetime="2026-04">Apr 2026</time> – Present</p>
         </li>
-        <li>
+        <li data-reveal>
           <div><h3>Superbank</h3><p class="experience-role">Backend Engineer Intern, Platform &amp; Developer Experience</p></div>
           <p>Integrated Go APIs into Backstage and used OpenTelemetry to help engineers troubleshoot production services.</p>
           <p class="experience-date"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-04">Apr 2026</time></p>
         </li>
-        <li>
+        <li data-reveal>
           <div><h3>HIGO</h3><p class="experience-role">Machine Learning Engineer Intern</p></div>
           <p>Optimized video ingestion and GPU inference for real-time retail analytics.</p>
           <p class="experience-date"><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-10">Oct 2025</time></p>
         </li>
-        <li>
+        <li data-reveal>
           <div><h3>TechyNox</h3><p class="experience-role">Lead Backend Engineer</p></div>
           <p>Built Go services, optimized PostgreSQL queries, and turned client requirements into operational workflows.</p>
           <p class="experience-date"><time datetime="2022-09">Sep 2022</time> – <time datetime="2025-07">Jul 2025</time></p>
         </li>
-        <li>
+        <li data-reveal>
           <div><h3>Bunda Mulia University</h3><p class="experience-role">Bachelor of Computer Science</p></div>
           <p class="experience-date"><time datetime="2022-08">Aug 2022</time> – <time datetime="2026-03">Mar 2026</time></p>
         </li>
       </ul>
     </section>
 
-    <section class="page-section writing-callout" aria-labelledby="writing-heading">
+    <section class="page-section writing-callout" data-reveal aria-labelledby="writing-heading">
       <div><h2 id="writing-heading">Writing</h2><p>Notes on building and debugging software.</p></div>
       <a class="text-link" href="writing/">View writing</a>
     </section>

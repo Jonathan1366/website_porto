@@ -8,7 +8,8 @@
   <title>Atlas X — Jonathan Farrel Emanuel</title>
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../styles.css">
-  <script src="../demos.js" defer></script>
+  <link rel="stylesheet" href="/src/motion.css">
+  <script type="module" src="/src/main.tsx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,18 +30,18 @@
       <h1>Atlas X</h1>
       <p>A single workspace to review market moves, read the chart, and inspect recent activity without losing your place.</p>
     </header>
-    <figure class="case-figure">
+    <figure class="case-figure" data-atlas-cover>
       <img src="../assets/atlas-x-terminal.webp" width="1460" height="880" alt="The Atlas X terminal showing market prices, chart studies, and an order book rendered with demo market data." fetchpriority="high">
       <figcaption>Atlas X trade workspace captured with synthetic market data.</figcaption>
     </figure>
 
-    <section class="case-section" aria-labelledby="contribution-heading">
+    <section class="case-section" data-reveal aria-labelledby="contribution-heading">
       <h2 id="contribution-heading">What I built</h2>
       <p>I built the terminal in React and TypeScript, bringing a market list, candlestick chart, and recent trade activity into one view.</p>
       <p>The Node.js gateway serves the built app alongside a REST proxy and a WebSocket bridge for public market data. The UI uses HTTP for candle history and public WebSocket subscriptions to update the latest candle and trade views.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="market-replay-heading">
+    <section class="case-section" data-reveal aria-labelledby="market-replay-heading">
       <h2 id="market-replay-heading">Replay a market session</h2>
       <p>Play the chart or scrub through a synthetic three-hour BTC/USD session.</p>
       <div class="demo-card" data-replay="market">
@@ -83,12 +84,7 @@
             <div class="market-time" aria-hidden="true"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
           </div>
         </div>
-        <div class="demo-controls" hidden>
-          <button type="button" class="button primary" data-play>Play replay</button>
-          <label class="sr-only" for="market-position">Market replay position</label>
-          <input id="market-position" class="demo-scrubber" type="range" min="0" max="24" value="24" data-position>
-          <time class="demo-time" data-time datetime="12:00:00">12:00:00 UTC</time>
-        </div>
+        <div class="demo-controls" hidden></div>
         <p class="demo-unavailable" data-replay-fallback>Enable JavaScript to replay the chart.</p>
       </div>
     </section>
