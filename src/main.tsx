@@ -1,9 +1,13 @@
 import { createRoot } from 'react-dom/client';
+import { mountSystemMap } from './system-map';
 import { ProjectPreview } from './atlas-preview';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
 import './navigation';
 import { enableCaseImages } from './image-viewer';
+
+const systemMap = document.querySelector<HTMLElement>('[data-system-map]');
+if (systemMap) mountSystemMap(systemMap);
 
 const preview = document.querySelector('[data-atlas-preview]');
 if (preview) createRoot(preview).render(<ProjectPreview project="atlas" />);

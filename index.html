@@ -28,24 +28,56 @@
   </header>
 
   <main id="main" class="shell">
-    <div class="studio">
+
     <section class="intro-desk" aria-labelledby="hero-heading">
       <header class="identity">
-        <p class="byline">Jakarta, Indonesia</p>
-        <h1 id="hero-heading">Jonathan<br> Farrel<br> <em>Emanuel</em></h1>
-        <p class="role-line">Backend engineer</p>
-        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. At Hyperscal, my production Go services connect outage reports to field teams.</p>
+        <p class="byline">Jonathan Farrel Emanuel <span aria-hidden="true">/</span> Jakarta, Indonesia</p>
+        <h1 id="hero-heading"><span>I’m a backend</span> <span>engineer<span class="cursor-mark" aria-hidden="true">_</span></span></h1>
+        <p class="hero-intro">I’ve spent nearly four years building backend software. At Hyperscal, I write Go services that turn outage reports into work that field teams can act on.</p>
         <div class="identity-links">
-          <a href="#work">View selected work <span aria-hidden="true">↓</span></a>
-          <a href="#experience">Experience</a>
+          <a href="#work">Explore projects <span aria-hidden="true">↘</span></a>
+          <a href="#experience">My experience</a>
         </div>
       </header>
+      <figure class="system-map" data-system-map aria-labelledby="map-heading">
+        <figcaption class="map-header">
+          <div><p class="map-kicker"><span aria-hidden="true">⌁</span> Systems in motion</p><h2 id="map-heading">From report to response</h2></div>
+          <button type="button" class="map-play" hidden>Play flow</button>
+        </figcaption>
+        <div class="map-circuit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ol class="map-path">
+          <li><button type="button" data-stage="0" disabled><span aria-hidden="true">↳</span><strong>Ingest</strong><small>Outage reports</small></button></li>
+          <li><button type="button" data-stage="1" disabled><span aria-hidden="true">{ }</span><strong>Correlate</strong><small>Go service</small></button></li>
+          <li><button type="button" data-stage="2" disabled><span aria-hidden="true">↗</span><strong>Dispatch</strong><small>Field workflow</small></button></li>
+        </ol>
+        <div class="map-readout">
+          <code aria-hidden="true">report → incident → team</code>
+          <p>A simplified view of how related outage reports reach field teams.</p>
+        </div>
+      </figure>
+    </section>
 
+    <section class="stack-strip" data-reveal aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Tech stack</h2>
+      <ul class="stack-list">
+        <li><img src="assets/tech/go.svg" width="24" height="24" alt=""><span>Go</span></li>
+        <li><img src="assets/tech/python.svg" width="24" height="24" alt=""><span>Python</span></li>
+        <li><img src="assets/tech/java.svg" width="24" height="24" alt=""><span>Java</span></li>
+        <li><img src="assets/tech/cplusplus.svg" width="24" height="24" alt=""><span>C++</span></li>
+        <li><img src="assets/tech/typescript.svg" width="24" height="24" alt=""><span>TypeScript</span></li>
+        <li><img src="assets/tech/javascript.svg" width="24" height="24" alt=""><span>JavaScript</span></li>
+        <li><img src="assets/tech/postgresql.svg" width="24" height="24" alt=""><span>PostgreSQL</span></li>
+        <li><img src="assets/tech/apachekafka.svg" width="24" height="24" alt=""><span>Kafka</span></li>
+        <li><img src="assets/tech/docker.svg" width="24" height="24" alt=""><span>Docker</span></li>
+        <li><img src="assets/tech/react.svg" width="24" height="24" alt=""><span>React</span></li>
+        <li><img src="assets/tech/flutter.svg" width="24" height="24" alt=""><span>Flutter</span></li>
+        <li><img src="assets/tech/rust.svg" width="24" height="24" alt=""><span>Rust <small>Exploring</small></span></li>
+      </ul>
     </section>
 
     <section class="page-section" id="work" aria-labelledby="work-heading">
       <div class="section-heading" data-reveal>
-        <h2 id="work-heading">Selected work</h2>
+        <h2 id="work-heading">Projects</h2>
 
       </div>
       <div class="project-browser">
@@ -60,7 +92,7 @@
           <div class="project-copy">
             <p class="project-type">Trading terminal prototype</p>
             <h3 id="atlas-title">Atlas X</h3>
-            <p>I wanted to follow a market move without switching tabs. I built a terminal that brings the chart and recent activity together. You can replay a sample Bitcoin session in the case study.</p>
+            <p>I built a React terminal and a Node.js gateway that brings the chart, live trades, and watchlist into one workspace. The case study includes a Bitcoin market replay.</p>
             <a class="text-link" href="work/atlas-x.html">View case study<span class="sr-only"> for Atlas X</span></a>
           </div>
         </article>
@@ -72,7 +104,7 @@
           <div class="project-copy">
             <p class="project-type">Fleet telemetry · Mobile &amp; web</p>
             <h3 id="revtrack-title">RevTrack</h3>
-            <p>Where was the vehicle last seen, and how fresh is that position? My Flutter mobile prototype answers both questions with a Go telemetry API. Next up is a desktop workspace built with TypeScript and JavaScript.</p>
+            <p>Where was the vehicle last seen, and how fresh is that position? I built the RevAuto fleet portal in Next.js and TypeScript, then used Go and Flutter in RevTrack to prototype GPS replay.</p>
             <a class="text-link" href="work/revtrack.html">View case study<span class="sr-only"> for RevTrack</span></a>
           </div>
         </article>
@@ -108,18 +140,10 @@
       </div>
     </section>
 
-    </div>
-    <dl class="profile-strip">
-      <div><dt>Current team</dt><dd>Hyperscal Digital Indonesia</dd></div>
-      <div><dt>Backend stack</dt><dd>Go · PostgreSQL · Kafka</dd></div>
-      <div><dt>Education</dt><dd>Computer Science, Bunda Mulia University</dd></div>
-      <div><dt>Languages</dt><dd>Go, Python, Java, C++ · Exploring Rust</dd></div>
-    </dl>
     <section class="systems" id="experience" aria-labelledby="systems-heading">
-      <header>
-
-        <h2 id="systems-heading">Where I’ve built systems</h2>
-        <p>From client workflows at TechyNox to outage response at Hyperscal. Select a problem to follow the work from input to outcome.</p>
+      <header data-reveal>
+        <h2 id="systems-heading">Where I’ve worked</h2>
+        <p>Pick a problem to see what I worked on and how the pieces fit together.</p>
       </header>
       <div class="system-stories">
         <details name="engineering-story" open>
@@ -127,7 +151,7 @@
           <div class="system-panel">
             <p class="system-org">Hyperscal Digital Indonesia</p>
             <h3>One incident, several field teams.</h3>
-            <p>At Hyperscal I moved case and workforce workflows from Java to Go for the Converge ICT project. Grouping related outage cases helps the field team see which reports belong together.</p>
+            <p>I moved case and workforce workflows from Java to Go. Kafka takes downstream updates off the request path. Grouping related incidents and routing them to field teams helped improve resolution speed by about 25%.</p>
             <ol class="signal-path">
               <li>Related reports</li>
               <li>Go services</li>
@@ -141,7 +165,7 @@
           <div class="system-panel">
             <p class="system-org">Superbank</p>
             <h3>Make a service easier to debug.</h3>
-            <p>I integrated Go APIs into Backstage and used OpenTelemetry to help engineers troubleshoot production services. The developer portal was the front door to the backend work.</p>
+            <p>I built React and TypeScript features in Backstage, connected Go APIs, and used OpenTelemetry to make it easier to trace failures. The tracing work helped improve SRE triage efficiency by about 40%.</p>
             <ol class="signal-path">
               <li>Go APIs</li>
               <li>Backstage</li>
@@ -155,7 +179,7 @@
           <div class="system-panel">
             <p class="system-org">HIGO</p>
             <h3>Keep up with the camera.</h3>
-            <p>A retail analytics system has to process video as it arrives. I worked on video ingestion and GPU inference so that the pipeline could keep up with incoming footage.</p>
+            <p>I optimized RTSP video ingestion and GPU inference using Python, OpenCV, and PyTorch. I also added model evaluation and regression tests for the retail analytics pipeline.</p>
             <ol class="signal-path">
               <li>Video input</li>
               <li>GPU inference</li>
@@ -169,7 +193,7 @@
           <div class="system-panel">
             <p class="system-org">TechyNox</p>
             <h3>Turn a client workflow into running software.</h3>
-            <p>As lead backend engineer, I translated client requirements into operational workflows, built the Go services behind them, and optimized the PostgreSQL queries they relied on.</p>
+            <p>I led a 10-person engineering team and helped move Java workflows to Go. Automating donor registration cut handling time by about half. I also tuned PostgreSQL queries and indexes.</p>
             <ol class="signal-path">
               <li>Client workflow</li>
               <li>Go service</li>
@@ -183,7 +207,7 @@
           <div class="system-panel">
             <p class="system-org">Bunda Mulia University</p>
             <h3>Follow a request across service boundaries.</h3>
-            <p>For my computer science thesis I built a Go API and a Flutter dashboard. OpenTelemetry ties the two together so a developer can inspect a failed request and see which operation took the time.</p>
+            <p>For my computer science thesis I built a Go API and a Flutter dashboard. OpenTelemetry shows where a request spent its time, and I integrated Gemini to help investigate possible causes.</p>
             <ol class="signal-path">
               <li>Go API</li>
               <li>Trace spans</li>
@@ -201,11 +225,11 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="resume">
+  <footer class="site-footer" id="resume" data-reveal>
     <div class="shell footer-inner">
       <div>
         <h2>Get in touch</h2>
-        <p>Hiring a Go backend engineer or curious about a project? I’d be happy to hear from you.</p>
+        <p>Have a backend role in mind or want to ask about a project? Send me a note.</p>
         <a class="text-link footer-email" href="mailto:jonathanfarelemanuel@gmail.com">jonathanfarelemanuel@gmail.com</a>
       </div>
       <nav aria-label="Contact and profiles">
