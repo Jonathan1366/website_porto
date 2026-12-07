@@ -22,7 +22,7 @@
       <nav class="mast-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
       <div class="mast-tools">
         <select class="language" aria-label="Language"><option value="en" lang="en">EN</option><option value="id" lang="id">ID</option><option value="zh-Hans" lang="zh-Hans">中文</option></select>
-        <button class="theme-switch" type="button" aria-label="Switch to warm night" title="Switch to warm night"><span aria-hidden="true">◐</span></button>
+        <button class="theme-switch" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
         <details class="index-menu"><summary><span>Menu</span><i aria-hidden="true"></i></summary>
           <nav class="index-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
         </details>
@@ -32,36 +32,66 @@
 
   <main id="main" class="shell">
 
-    <section class="introduction" aria-labelledby="hero-heading">
-      <header class="intro-copy">
-        <p class="intro-role">Backend engineer <span aria-hidden="true">/</span> Jakarta</p>
-        <h1 id="hero-heading">Jonathan<br>Farrel Emanuel</h1>
-        <p class="intro-summary">I build APIs and data pipelines, mostly in Go. Over nearly four years, I’ve worked on services for field teams, internal tools for engineers, and apps that bring live data to the screen.</p>
-        <div class="intro-actions">
-          <a class="work-action" href="#work">View projects <span aria-hidden="true">↓</span></a>
-          <a class="contact-action" href="#resume">Get in touch <span aria-hidden="true">↗</span></a>
-        </div>
-      </header>
-      <div class="request-demo" data-request-demo>
-        <div class="request-window">
-          <div class="request-title"><span aria-hidden="true">&gt;_</span> <strong>Follow a request</strong><small>Simulation</small></div>
-          <pre class="request-command"><code>POST <b>/incidents</b></code></pre>
-          <ol class="request-flow" aria-label="Request flow">
-            <li><b>Go API</b><span>Validate</span></li>
-            <li><b>PostgreSQL</b><span>Save</span></li>
-            <li><b>Kafka</b><span>Publish</span></li>
-          </ol>
+    <section class="profile" aria-labelledby="hero-heading">
+      <canvas class="profile-art" aria-hidden="true"></canvas>
+      <div class="profile-content">
+        <p class="profile-name">Jonathan Farrel Emanuel <span aria-hidden="true">/</span> <span>Jakarta, Indonesia</span></p>
+        <h1 id="hero-heading">Backend Software Engineer</h1>
+        <p class="profile-intro">I build Go APIs, event-driven services, and data pipelines. My work spans field operations, developer tools, and real-time data.</p>
+        <div class="profile-actions">
+          <a class="profile-button" href="#work"><span>View projects</span><i aria-hidden="true">↓</i></a>
+          <a class="profile-button profile-button-secondary" href="#experience"><span>Experience</span><i aria-hidden="true">↘</i></a>
         </div>
       </div>
+      <dl class="profile-facts">
+        <div><dt>Experience</dt><dd>Nearly 4 years</dd></div>
+        <div><dt>Primary language</dt><dd>Go</dd></div>
+        <div><dt>Focus</dt><dd>APIs, events &amp; observability</dd></div>
+      </dl>
     </section>
 
-    <section class="work-index" data-reveal id="work" aria-labelledby="work-heading">
-      <h2 id="work-heading">Selected work</h2>
-      <ul>
-        <li><a href="work/atlas-x.html"><strong>Atlas X</strong><span>Charts, trades, and market data in one terminal.</span><i aria-hidden="true">↗</i></a></li>
-        <li><a href="work/revtrack.html"><strong>RevTrack &amp; RevAuto</strong><span>Vehicle updates and route planning for fleet teams.</span><i aria-hidden="true">↗</i></a></li>
-        <li><a href="work/observability.html"><strong>Observability Platform</strong><span>Trace a request across services and find where it failed.</span><i aria-hidden="true">↗</i></a></li>
-      </ul>
+    <section class="work-index" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" data-reveal>Selected projects</h2>
+      <div class="work-layout">
+        <ul class="work-list">
+          <li data-reveal>
+            <a data-project="atlas" href="work/atlas-x.html">
+              <span class="work-copy"><small>Market data</small><strong>Atlas X</strong><span>A trading terminal with a Node.js gateway for history and live market updates.</span></span>
+              <i aria-hidden="true">↗</i>
+            </a>
+          </li>
+          <li data-reveal>
+            <a data-project="fleet" href="work/revtrack.html">
+              <span class="work-copy"><small>Fleet operations</small><strong>RevTrack &amp; RevAuto</strong><span>Vehicle updates from a Go demo API, with a Flutter app and a desktop route planner.</span></span>
+              <i aria-hidden="true">↗</i>
+            </a>
+          </li>
+          <li data-reveal>
+            <a data-project="tracing" href="work/observability.html">
+              <span class="work-copy"><small>Distributed tracing</small><strong>Observability Platform</strong><span>A Go API that queries Jaeger and shows where requests slowed down or failed.</span></span>
+              <i aria-hidden="true">↗</i>
+            </a>
+          </li>
+        </ul>
+
+        <div class="project-diagrams" data-project="atlas" aria-hidden="true" data-reveal>
+          <figure class="project-diagram" data-diagram="atlas">
+            <figcaption><span>Atlas X</span><code>REST / WS</code></figcaption>
+            <div class="diagram-flow"><span>Market feed</span><i></i><span>Node.js</span><i></i><span>Terminal</span></div>
+            <div class="diagram-art diagram-market"></div>
+          </figure>
+          <figure class="project-diagram" data-diagram="fleet">
+            <figcaption><span>RevTrack &amp; RevAuto</span><code>GPS → API</code></figcaption>
+            <div class="diagram-flow"><span>Vehicle</span><i></i><span>Go API</span><i></i><span>Flutter</span></div>
+            <div class="diagram-art diagram-fleet"></div>
+          </figure>
+          <figure class="project-diagram" data-diagram="tracing">
+            <figcaption><span>Observability Platform</span><code>trace_id</code></figcaption>
+            <div class="diagram-flow"><span>OpenTelemetry</span><i></i><span>Jaeger</span><i></i><span>Go API</span></div>
+            <div class="diagram-art diagram-trace"><i></i><i></i><i></i><i></i></div>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="stack-strip" data-reveal aria-labelledby="stack-heading">
@@ -85,11 +115,11 @@
     <section class="systems" id="experience" aria-labelledby="systems-heading">
       <header data-reveal>
         <h2 id="systems-heading">Experience</h2>
-        <p>Open a role to see what I worked on.</p>
+        <p>Go services, developer tools, and data pipelines I’ve worked on.</p>
       </header>
       <div class="system-stories">
         <details name="engineering-story" open>
-          <summary>Hyperscal Digital Indonesia<span aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><strong>Hyperscal Digital Indonesia</strong><small>Backend Engineer · Apr 2026 – Present</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>One incident, several field teams.</h3>
             <p>I moved case and workforce workflows from Java to Go. Kafka takes downstream updates off the request path. Grouping related incidents and routing them to field teams helped improve resolution speed by about 25%.</p>
@@ -98,11 +128,10 @@
               <li>Go services</li>
               <li>Field team</li>
             </ol>
-            <small>Backend Engineer · Apr 2026 – Present</small>
           </div>
         </details>
         <details name="engineering-story">
-          <summary>Superbank<span aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><strong>Superbank</strong><small>Backend Engineer Intern · Oct 2025 – Apr 2026</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Make a service easier to debug.</h3>
             <p>I built React and TypeScript features in Backstage, connected Go APIs, and used OpenTelemetry to make it easier to trace failures. The tracing work helped improve SRE triage efficiency by about 40%.</p>
@@ -111,11 +140,10 @@
               <li>Backstage</li>
               <li>Engineer</li>
             </ol>
-            <small>Backend Engineer Intern · Oct 2025 – Apr 2026</small>
           </div>
         </details>
         <details name="engineering-story">
-          <summary>HIGO<span aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><strong>HIGO</strong><small>Machine Learning Engineer Intern · Aug – Oct 2025</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Keep up with the camera.</h3>
             <p>I optimized RTSP video ingestion and GPU inference using Python, OpenCV, and PyTorch. I also added model evaluation and regression tests for the retail analytics pipeline.</p>
@@ -124,11 +152,10 @@
               <li>GPU inference</li>
               <li>Retail analytics</li>
             </ol>
-            <small>Machine Learning Engineer Intern · Aug – Oct 2025</small>
           </div>
         </details>
         <details name="engineering-story">
-          <summary>TechyNox<span aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><strong>TechyNox</strong><small>Lead Backend Engineer · Sep 2022 – Jul 2025</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Turn a client workflow into running software.</h3>
             <p>I led a 10-person engineering team and helped move Java workflows to Go. Automating donor registration cut handling time by about half. I also tuned PostgreSQL queries and indexes.</p>
@@ -137,11 +164,10 @@
               <li>Go service</li>
               <li>PostgreSQL</li>
             </ol>
-            <small>Lead Backend Engineer · Sep 2022 – Jul 2025</small>
           </div>
         </details>
         <details name="engineering-story">
-          <summary>Bunda Mulia University<span aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><strong>Bunda Mulia University</strong><small>Bachelor of Computer Science · Aug 2022 – Mar 2026</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Follow a request across service boundaries.</h3>
             <p>For my computer science thesis I built a Go API and a Flutter dashboard. OpenTelemetry shows where a request spent its time, and I integrated Gemini to help investigate possible causes.</p>
@@ -150,9 +176,26 @@
               <li>Trace spans</li>
               <li>Flutter UI</li>
             </ol>
-            <small>Bachelor of Computer Science · Aug 2022 – Mar 2026</small>
           </div>
         </details>
+      </div>
+    </section>
+
+    <section class="request-section" aria-labelledby="request-heading" data-reveal>
+      <header>
+        <h2 id="request-heading">Behind an API call</h2>
+        <p>Run a simulated incident request and follow it through validation, a database write, and a Kafka event.</p>
+      </header>
+      <div class="request-demo" data-request-demo>
+        <div class="request-window">
+          <div class="request-title"><span aria-hidden="true">&gt;_</span> <strong>Follow a request</strong><small>Simulation</small></div>
+          <pre class="request-command"><code>POST <b>/incidents</b></code></pre>
+          <ol class="request-flow" aria-label="Request flow">
+            <li><b>Go API</b><span>Validate</span></li>
+            <li><b>PostgreSQL</b><span>Save</span></li>
+            <li><b>Kafka</b><span>Publish</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 

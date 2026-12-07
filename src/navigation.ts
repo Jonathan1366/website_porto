@@ -18,12 +18,12 @@ selector.addEventListener('change', () => chooseLanguage(selector.value));
 const theme = document.querySelector<HTMLButtonElement>('.theme-switch')!;
 function updateTheme() {
   const night = root.dataset.theme === 'night';
-  const label = t(night ? 'Switch to white' : 'Switch to warm night');
+  const label = t(night ? 'Switch to white' : 'Switch to dark mode');
   theme.title = label;
   theme.setAttribute('aria-label', label);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', night ? '#211c19' : '#fcfbf8');
+    ?.setAttribute('content', night ? '#151515' : '#ffffff');
 }
 updateTheme();
 onLanguageChange(updateTheme);
