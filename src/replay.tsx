@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { currentLanguage, onLanguageChange, t } from './locale';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 
 type Clock = { text: string; datetime: string };
@@ -16,13 +17,14 @@ type ReplayProps = {
 function ReplayControls({ controls, fallback, label, initial, last, interval, clock, renderFrame }: ReplayProps) {
   const [step, setStep] = useState(initial);
   const [playing, setPlaying] = useState(false);
+  const language = useSyncExternalStore(onLanguageChange, currentLanguage);
   const current = clock(step);
 
   useLayoutEffect(() => {
     renderFrame(step, playing);
     fallback.hidden = true;
     controls.hidden = false;
-  }, [controls, fallback, renderFrame, step, playing]);
+  }, [controls, fallback, renderFrame, step, playing, language]);
 
   useEffect(() => {
     if (!playing || step >= last) return;
@@ -55,12 +57,12 @@ function ReplayControls({ controls, fallback, label, initial, last, interval, cl
     <>
       <button type="button" className="button primary replay-button" onClick={togglePlayback}>
         <span className={playing ? 'play-symbol is-playing' : 'play-symbol'} aria-hidden="true" />
-        {playing ? 'Pause replay' : 'Play replay'}
+        {t(playing ? 'Pause replay' : 'Play replay')}
       </button>
       <input
         className="demo-scrubber"
         type="range"
-        aria-label={label}
+        aria-label={t(label)}
         aria-valuetext={current.text}
         min={0}
         max={last}
@@ -162,13 +164,13 @@ function mountFleet(card: HTMLElement, controls: HTMLElement, fallback: HTMLElem
     const stale = index >= lastPing + 2;
     const [x, y] = fleetRoute[reported];
 
-    position.textContent = reported === 0 ? 'Depot' : reported === lastPing ? 'Field checkpoint' : 'En route to field checkpoint';
+    position.textContent = t(reported === 0 ? 'Depot' : reported === lastPing ? 'Field checkpoint' : 'En route to field checkpoint');
     lastReported.textContent = reportedTime.text;
     lastReported.dateTime = reportedTime.datetime;
-    if (stale) status.textContent = 'Stale location · no new updates';
-    else if (index > lastPing) status.textContent = 'Waiting for telemetry';
-    else if (index === lastPing) status.textContent = 'Arrived';
-    else status.textContent = index === 0 ? 'Ready to depart' : 'Moving';
+    if (stale) status.textContent = t('Stale location · no new updates');
+    else if (index > lastPing) status.textContent = t('Waiting for telemetry');
+    else if (index === lastPing) status.textContent = t('Arrived');
+    else status.textContent = t(index === 0 ? 'Ready to depart' : 'Moving');
 
     marker.toggleAttribute('data-moving', playing && index === previousStep + 1 && index <= lastPing);
     marker.toggleAttribute('data-stale', stale);

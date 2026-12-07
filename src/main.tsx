@@ -22,5 +22,5 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   });
 }
 
-const scene = document.querySelector<HTMLElement>('.core-scene');
+const scene = document.querySelector<HTMLElement>('.journey');
 if (scene) mountCoreScene(scene);

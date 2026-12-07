@@ -1,10 +1,11 @@
+import { onLanguageChange, t } from './locale';
 export function openImageViewer(src: string, description: string) {
   const dialog = document.createElement('dialog');
   dialog.className = 'image-viewer';
-  dialog.setAttribute('aria-label', 'Screenshot preview');
+  dialog.setAttribute('aria-label', t('Screenshot preview'));
   const close = document.createElement('button');
   close.type = 'button';
-  close.textContent = 'Close ×';
+  close.textContent = t('Close ×');
   close.autofocus = true;
   const image = new Image();
   image.src = src;
@@ -24,7 +25,9 @@ export function enableCaseImages() {
     const button = document.createElement('button');
     button.className = 'case-zoom';
     button.type = 'button';
-    button.setAttribute('aria-label', 'Enlarge screenshot. ' + image.alt);
+    const updateLabel = () => button.setAttribute('aria-label', t('Enlarge screenshot.') + ' ' + image.alt);
+    updateLabel();
+    onLanguageChange(updateLabel);
     button.setAttribute('aria-haspopup', 'dialog');
     image.replaceWith(button);
     button.append(image);

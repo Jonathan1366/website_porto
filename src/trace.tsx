@@ -1,4 +1,5 @@
-import { useState, type CSSProperties } from 'react';
+import { currentLanguage, onLanguageChange, t } from './locale';
+import { useSyncExternalStore, useState, type CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 
 type Span = {
@@ -12,6 +13,7 @@ type Span = {
 };
 
 function TraceExplorer({ spans, initial }: { spans: Span[]; initial: number }) {
+  useSyncExternalStore(onLanguageChange, currentLanguage);
   const [selected, setSelected] = useState(initial);
 
   return (
@@ -21,7 +23,7 @@ function TraceExplorer({ spans, initial }: { spans: Span[]; initial: number }) {
           <li key={span.name + span.context}>
             <button className="trace-row" type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
               <span className="span-name">{span.name}<br />
-                <small className={span.failed ? 'trace-failed' : undefined}>{span.context}</small>
+                <small className={span.failed ? 'trace-failed' : undefined}>{t(span.context)}</small>
               </span>
               <span className="span-bar" aria-hidden="true">
                 <i className={span.failed ? 'trace-error' : undefined} style={{ '--start': span.start, '--length': span.length } as CSSProperties} />
@@ -34,7 +36,7 @@ function TraceExplorer({ spans, initial }: { spans: Span[]; initial: number }) {
       <div className="span-detail" aria-live="polite">
         <div key={selected} className="span-selection">
           <h3 data-span-title>{spans[selected].name}</h3>
-          <p data-span-text>{spans[selected].detail}</p>
+          <p data-span-text>{t(spans[selected].detail)}</p>
         </div>
       </div>
     </>

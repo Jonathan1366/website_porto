@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jonathan Farrel Emanuel is a Backend Software Engineer in Jakarta with nearly four years of experience. Explore his production Go work and three personal projects.">
+  <script>try { if (localStorage.getItem("jfe-theme") === "night") document.documentElement.dataset.theme = "night"; } catch {}</script>
   <meta name="theme-color" content="#FFFFFF">
   <title>Jonathan Farrel Emanuel — Backend Software Engineer</title>
   <link rel="icon" href="assets/favicon.png">
@@ -15,32 +16,54 @@
 </head>
 <body class="portfolio-index">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="Jonathan Farrel Emanuel home"><span class="brand-mark" aria-hidden="true">JF</span><span>Jonathan Farrel Emanuel</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work"><span aria-hidden="true">▦</span>Projects</a>
-        <a href="#experience"><span aria-hidden="true">◎</span>Systems</a>
-        <a href="#notes"><span aria-hidden="true">≡</span>Notes</a>
-        <a href="#resume"><span aria-hidden="true">↗</span>Contact</a>
-      </nav>
-    </div>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="signature" href="./" aria-label="Jonathan Farrel Emanuel home"><i aria-hidden="true"></i>Jonathan F. Emanuel</a>
+      <div class="mast-tools">
+        <select class="language" aria-label="Language"><option value="en" lang="en">EN</option><option value="id" lang="id">ID</option><option value="zh-Hans" lang="zh-Hans">中文</option></select>
+        <button class="theme-switch" type="button" aria-label="Switch to warm night" title="Switch to warm night"><span aria-hidden="true">◐</span></button>
+        <details class="index-menu"><summary><span>Index</span><i aria-hidden="true"></i></summary>
+          <nav class="index-links" aria-label="Main navigation">
+            <a href="#main">Engineering</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#notes">Writing</a><a href="#resume">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div><div class="read-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main" class="shell">
 
-    <section class="core-scene" aria-labelledby="hero-heading">
-      <div class="scene-field" aria-hidden="true"><canvas></canvas></div>
-      <header class="identity">
-        <p class="byline">Backend engineer <span>/</span> Jakarta, Indonesia</p>
-        <h1 id="hero-heading">Jonathan<br><em>Farrel Emanuel.</em></h1>
-        <p class="hero-intro">I’ve spent nearly four years building backend software. Most days I work in Go, connecting services, untangling data, and making things easier for the people on the other side of the screen.</p>
-        <div class="identity-links"><a href="#work">Explore my work <span aria-hidden="true">↓</span></a><a href="#experience">Experience</a></div>
-      </header>
-      <button class="scene-play" type="button" hidden aria-label="Pause background animation">Pause motion</button>
+    <section class="journey" aria-labelledby="hero-heading">
+      <figure class="instrument" aria-label="Engineering journey illustration">
+        <div class="instrument-field"><canvas aria-hidden="true"></canvas>
+          <div class="register" aria-hidden="true"><span>JFE / FIG.</span><span data-figure>01</span></div>
+          <span class="axis" aria-hidden="true">x · y · z</span>
+        </div>
+        <figcaption><span data-caption>Service topology</span><button class="scene-play" type="button" hidden>Pause motion</button></figcaption>
+      </figure>
+      <div class="journey-copy">
+        <header class="chapter" id="backend">
+          <p class="chapter-tag"><b>01</b> Web2 / Backend</p>
+          <h1 id="hero-heading">Jonathan<br><em>Farrel Emanuel.</em></h1>
+          <p class="role-line">Backend engineer in Jakarta</p>
+          <p>I’ve spent nearly four years building backend software. Go is my daily driver. I like following a request from the first API call to the worker, database, or screen where it lands.</p>
+          <a class="jump" href="#work">Selected work <i aria-hidden="true">↘</i></a>
+        </header>
+        <section class="chapter" id="protocols">
+          <p class="chapter-tag"><b>02</b> Web3 / Bitcoin</p>
+          <h2>Who keeps<br><em>the state?</em></h2>
+          <p>In a backend service I can trace a write to its database. Bitcoin gets me thinking about the same write from another angle. How do separate nodes agree on what happened?</p>
+          <a class="jump" href="work/atlas-x.html">Inside Atlas X <i aria-hidden="true">↗</i></a>
+        </section>
+        <section class="chapter" id="quantum">
+          <p class="chapter-tag"><b>03</b> Quantum / Study</p>
+          <h2>Before the<br><em>measurement.</em></h2>
+          <p>Quantum computing is my next subject to study. I’m starting with a qubit, how a gate changes its state, and what we can learn from measuring it.</p>
+        </section>
+      </div>
     </section>
 
-    <section class="work-index" id="work" aria-labelledby="work-heading">
+    <section class="work-index" data-reveal id="work" aria-labelledby="work-heading">
       <h2 id="work-heading">Selected work</h2>
       <ul>
         <li><a href="work/atlas-x.html"><strong>Atlas X</strong><span>Trading terminal</span><i aria-hidden="true">↗</i></a></li>
