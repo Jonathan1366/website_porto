@@ -12,7 +12,32 @@ export function mountLanguageArt(stage: HTMLElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   stage.hidden = false;
-  const buttons = Array.from(stage.querySelectorAll('button'));
+  const buttons = Array.from(stage.querySelectorAll<HTMLButtonElement>('.language-switch button'));
+  const samples = [
+    { file: 'signal.go', lines: ['func stale(age int) bool {', '    return age > 30', '}'] },
+    { file: 'signal.py', lines: ['def stale(age: int) -> bool:', '    return age > 30'] },
+    { file: 'Signal.java', lines: ['static boolean stale(int age) {', '    return age > 30;', '}'] },
+    { file: 'signal.cpp', lines: ['bool stale(int age) {', '    return age > 30;', '}'] },
+    { file: 'signal.rs · Exploring Rust', lines: ['fn stale(age: u32) -> bool {', '    age > 30', '}'] },
+  ];
+  const code = stage.querySelector('code')!;
+  const filename = stage.querySelector<HTMLElement>('.source-file')!;
+  const output = stage.querySelector('output')!;
+  let sampleIndex = 0;
+  function showCode(index: number) {
+    filename.textContent = samples[index].file;
+    code.replaceChildren(...samples[index].lines.map(line => {
+      const row = document.createElement('span');
+      row.textContent = line;
+      return row;
+    }));
+  }
+  function showSample() {
+    const age = [12, 48, 30][sampleIndex];
+    output.textContent = age + 's since update · ' + (age > 30 ? 'Stale' : 'Fresh');
+  }
+  showCode(0);
+  showSample();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let phase = 0;
@@ -76,12 +101,12 @@ export function mountLanguageArt(stage: HTMLElement) {
     }
     ctx.lineWidth = Math.max(.85, size / 130);
     for (const ring of rings) {
-      ctx.strokeStyle = 'hsla(' + (hue + ring.i * .55) + ' 76% 42% / .64)';
+      ctx.strokeStyle = 'hsla(' + (hue + ring.i * .55) + ' 88% 72% / .78)';
       ctx.stroke(ring.path);
       if (ring.i % 7 === 0) {
         ctx.beginPath();
         ctx.arc(ring.pulseX, ring.pulseY, size * .015, 0, 2 * Math.PI);
-        ctx.fillStyle = 'hsl(' + hue + ' 85% 29%)';
+        ctx.fillStyle = 'hsl(' + hue + ' 90% 85%)';
         ctx.fill();
       }
     }
@@ -93,10 +118,22 @@ export function mountLanguageArt(stage: HTMLElement) {
   }
   buttons.forEach((button, index) => button.onclick = () => {
     active = index;
+    showCode(index);
     buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
     energy = 1;
     render();
   });
+  stage.querySelector<HTMLButtonElement>('.lab-run')!.onclick = () => {
+    sampleIndex = (sampleIndex + 1) % 3;
+    showSample();
+    energy = 1;
+    if (!reduced.matches) {
+      stage.querySelector('.scan-beam')?.animate([
+        { top: '12%', opacity: 0 }, { opacity: .9, offset: .25 }, { top: '90%', opacity: 0 },
+      ], { duration: 850 });
+    }
+    render();
+  };
   stage.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || reduced.matches) return;
     pointer = (event.clientX - stage.getBoundingClientRect().left) / stage.clientWidth - .5;

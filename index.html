@@ -31,23 +31,31 @@
 
       <div class="hero-copy">
         <p class="location"><span class="location-pin" aria-hidden="true"></span> Jakarta, Indonesia</p>
-        <h1 id="hero-heading">Jonathan <br><em>Farrel Emanuel</em></h1>
-        <p class="hero-role">Backend engineer with a full-stack practice</p>
-        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. I build production Go services and the interfaces people use to understand them. My tools include Go, Python, Java, and C++. I’m also exploring Rust.</p>
+        <h1 id="hero-heading">Jonathan <br><span>Farrel Emanuel</span></h1>
+        <p class="hero-role">Backend engineer · Full-stack projects</p>
+        <p class="hero-intro">I’ve spent <strong>nearly four years building backend software</strong>. At Hyperscal, I build production Go services that connect outage reports to field teams. In my own projects, I take the work all the way to the screen.</p>
         <div class="actions">
           <a class="button primary" href="#work">View selected work</a>
           <a class="button secondary" href="#experience">Explore the systems</a>
         </div>
       </div>
 
-      <div hidden class="language-stage" aria-label="Interactive language artwork">
-        <div class="language-art" aria-hidden="true"><canvas></canvas></div>
-        <div class="language-switch" role="group" aria-label="Choose a language visualization">
+      <section hidden class="language-stage" aria-labelledby="lab-heading">
+        <header class="lab-bar"><h2 id="lab-heading">Telemetry lab</h2><span>Sample data</span></header>
+        <div class="language-art" aria-hidden="true"><canvas></canvas><i class="scan-beam"></i></div>
+        <div class="language-switch" role="group" aria-label="Choose a code example">
           <button type="button" aria-pressed="true">Go</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button><button type="button" aria-pressed="false">Rust</button>
         </div>
-      </div>
+        <div class="lab-editor"><p class="source-file"></p><pre><code></code></pre></div>
+        <div class="lab-controls"><button type="button" class="lab-run">Run sample <span aria-hidden="true">↗</span></button><output aria-live="polite"></output></div>
+      </section>
     </section>
 
+    <dl class="profile-strip">
+      <div><dt>Current team</dt><dd>Hyperscal Digital Indonesia</dd></div>
+      <div><dt>Production stack</dt><dd>Go · PostgreSQL · Kafka</dd></div>
+      <div><dt>Education</dt><dd>Computer Science, Bunda Mulia University</dd></div>
+    </dl>
     <section class="systems" id="experience" aria-labelledby="systems-heading">
       <header>
         <p class="project-type">Engineering practice</p>
