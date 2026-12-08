@@ -45,8 +45,19 @@
       </div>
       <dl class="profile-facts">
         <div><dt>Experience</dt><dd>Nearly 4 years</dd></div>
-        <div><dt>Primary language</dt><dd>Go</dd></div>
-        <div><dt>Focus</dt><dd>Distributed systems</dd><dd class="focus-detail">APIs, event streaming &amp; observability</dd></div>
+        <div>
+          <dt>Primary tech stack</dt>
+          <dd class="primary-stack-links">
+            <a href="https://go.dev/doc/" target="_blank" rel="noopener noreferrer" title="Go"><img src="assets/tech/go.svg?no-inline" width="24" height="24" alt="Go"></a>
+            <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" title="Python"><img src="assets/tech/python.svg?no-inline" width="24" height="24" alt="Python"></a>
+            <a href="https://www.rust-lang.org/learn" target="_blank" rel="noopener noreferrer" title="Rust"><img src="assets/tech/rust.svg?no-inline" width="24" height="24" alt="Rust"></a>
+            <a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener noreferrer" title="AWS"><img src="assets/tech/amazonwebservices.svg?no-inline" width="24" height="24" alt="AWS"></a>
+            <a href="https://docs.cloud.google.com/" target="_blank" rel="noopener noreferrer" title="Google Cloud"><img src="assets/tech/googlecloud.svg?no-inline" width="24" height="24" alt="Google Cloud"></a>
+            <a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer" title="PostgreSQL"><img src="assets/tech/postgresql.svg?no-inline" width="24" height="24" alt="PostgreSQL"></a>
+            <a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer" title="Apache Kafka"><img src="assets/tech/apachekafka.svg?no-inline" width="24" height="24" alt="Apache Kafka"></a>
+            <a href="https://kubernetes.io/docs/" target="_blank" rel="noopener noreferrer" title="Kubernetes"><img src="assets/tech/kubernetes.svg?no-inline" width="24" height="24" alt="Kubernetes"></a>
+          </dd>
+        </div>
       </dl>
     </section>
 
@@ -225,42 +236,42 @@
         <h3 id="engineering-core-heading">Focus</h3>
         <div class="focus-grid">
           <details class="focus-topic">
-            <summary><span>API contracts</span><i aria-hidden="true"></i></summary>
+            <summary><span>API design and security</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Define request, response, and error shapes before building Go or Java handlers. Test changes against existing clients and set deadlines so a slow dependency does not hold a request open indefinitely.</p>
-              <a class="focus-reference" href="https://grpc.io/docs/guides/deadlines/" target="_blank" rel="noopener noreferrer"><span>gRPC deadline guide</span><span aria-hidden="true">↗</span></a>
+              <p>Define stable contracts for Go and Java APIs. Validate inputs, verify caller identity, and check access to each resource. Test that existing clients still work and that callers cannot read or modify records they do not own or manage.</p>
+              <a class="focus-reference" href="https://api-security.owasp.org/" target="_blank" rel="noopener noreferrer"><span>OWASP API Security</span><span aria-hidden="true">↗</span></a>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Distributed systems</span><i aria-hidden="true"></i></summary>
+            <summary><span>Distributed systems and reliability</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>When a database change must publish an event, write the change and an outbox record in the same transaction. Use stable event IDs to handle duplicate delivery, and retry transient failures with backoff and a limit.</p>
+              <p>Set realistic request deadlines and carry trace context across services. If a database write must emit an event, store both in the same transaction using an outbox. Deduplicate Kafka deliveries and limit retries so a failing service does not overload its neighbors.</p>
               <a class="focus-reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener noreferrer"><span>Transactional outbox guide</span><span aria-hidden="true">↗</span></a>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Storage and performance</span><i aria-hidden="true"></i></summary>
+            <summary><span>Performance and latency</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Use constraints to protect data integrity in PostgreSQL. Read query plans before adding indexes, and define when Redis entries expire or get invalidated so cached reads have predictable freshness.</p>
-              <a class="focus-reference" href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer"><span>PostgreSQL query plans</span><span aria-hidden="true">↗</span></a>
+              <p>Measure p95 and p99 latency under realistic load. Use Go profiles and PostgreSQL query plans to find the bottleneck, then test optimizations such as a better index or a Redis cache. Compare latency and throughput before and after each change.</p>
+              <a class="focus-reference" href="https://go.dev/doc/diagnostics#profiling" target="_blank" rel="noopener noreferrer"><span>Go performance diagnostics</span><span aria-hidden="true">↗</span></a>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Payment systems</span><i aria-hidden="true"></i></summary>
+            <summary><span>Payment systems and reconciliation</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
               <p>Track authorizations, captures, and refunds as separate operations. Use idempotency keys for retries, verify webhook signatures, and deduplicate events before updating payment state. Reconcile the internal ledger against processor settlement reports.</p>
               <a class="focus-reference" href="https://docs.stripe.com/webhooks#best-practices" target="_blank" rel="noopener noreferrer"><span>Payment webhook practices</span><span aria-hidden="true">↗</span></a>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Blockchain state</span><i aria-hidden="true"></i></summary>
+            <summary><span>Blockchain infrastructure</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
               <p>Keep pending and confirmed transactions distinct. Store both block height and hash so an indexer can detect a chain reorganization, roll back affected records, and resume from a known block.</p>
               <a class="focus-reference" href="https://ethereum.org/en/developers/docs/apis/json-rpc/#block-parameter" target="_blank" rel="noopener noreferrer"><span>Ethereum block references</span><span aria-hidden="true">↗</span></a>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Low-latency market systems</span><i aria-hidden="true"></i></summary>
+            <summary><span>Real-time markets and HFT</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
               <p>Build an order book from a snapshot and sequenced updates. Resync after a gap and replay recorded feeds to verify recovery. Measure end-to-end p99 latency under load before optimizing hot paths in C++ or OxCaml.</p>
               <a class="focus-reference" href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#full-channel" target="_blank" rel="noopener noreferrer"><span>Order book synchronization</span><span aria-hidden="true">↗</span></a>
