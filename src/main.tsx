@@ -1,5 +1,4 @@
 import { mountProfileMotion, mountProjectDiagrams } from './profile-motion';
-import { mountRequestDemo } from './request-demo';
 import { mountReplays } from './replay';
 import { mountTrace } from './trace';
 import './navigation';
@@ -23,6 +22,5 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   });
 }
 
-mountRequestDemo();
 mountProfileMotion();
 mountProjectDiagrams();

@@ -19,12 +19,12 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="signature" href="./" aria-label="Jonathan Farrel Emanuel home"><i aria-hidden="true"></i>Jonathan F. Emanuel</a>
-      <nav class="mast-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
+      <nav class="mast-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
       <div class="mast-tools">
         <select class="language" aria-label="Language"><option value="en" lang="en">EN</option><option value="id" lang="id">ID</option><option value="zh-Hans" lang="zh-Hans">中文</option></select>
         <button class="theme-switch" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
         <details class="index-menu"><summary><span>Menu</span><i aria-hidden="true"></i></summary>
-          <nav class="index-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
+          <nav class="index-links" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#notes">Writing</a><a href="#resume">Contact</a></nav>
         </details>
       </div>
     </div><div class="read-progress" aria-hidden="true"></div>
@@ -94,22 +94,130 @@
       </div>
     </section>
 
-    <section class="stack-strip" data-reveal aria-labelledby="stack-heading">
-      <h2 id="stack-heading">Tech stack</h2>
-      <ul class="stack-list">
-        <li><img src="assets/tech/go.svg" width="24" height="24" alt=""><span>Go</span></li>
-        <li><img src="assets/tech/python.svg" width="24" height="24" alt=""><span>Python</span></li>
-        <li><img src="assets/tech/java.svg" width="24" height="24" alt=""><span>Java</span></li>
-        <li><img src="assets/tech/cplusplus.svg" width="24" height="24" alt=""><span>C++</span></li>
-        <li><img src="assets/tech/typescript.svg" width="24" height="24" alt=""><span>TypeScript</span></li>
-        <li><img src="assets/tech/javascript.svg" width="24" height="24" alt=""><span>JavaScript</span></li>
-        <li><img src="assets/tech/postgresql.svg" width="24" height="24" alt=""><span>PostgreSQL</span></li>
-        <li><img src="assets/tech/apachekafka.svg" width="24" height="24" alt=""><span>Kafka</span></li>
-        <li><img src="assets/tech/docker.svg" width="24" height="24" alt=""><span>Docker</span></li>
-        <li><img src="assets/tech/react.svg" width="24" height="24" alt=""><span>React</span></li>
-        <li><img src="assets/tech/flutter.svg" width="24" height="24" alt=""><span>Flutter</span></li>
-        <li><img src="assets/tech/rust.svg" width="24" height="24" alt=""><span>Rust <small>Exploring</small></span></li>
-      </ul>
+    <section class="stack-strip" id="stack" aria-labelledby="stack-heading">
+      <h2 id="stack-heading" data-reveal>Tech stack</h2>
+      <section class="stack-section" aria-labelledby="used-stack-heading" data-reveal>
+        <h3 id="used-stack-heading">Work &amp; projects</h3>
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h4>Backend &amp; integration</h4>
+            <ul class="stack-list">
+              <li><img src="assets/tech/go.svg" width="20" height="20" alt=""><span>Go</span></li>
+              <li><img src="assets/tech/java.svg" width="20" height="20" alt=""><span>Java</span></li>
+              <li><span>Node.js</span></li>
+              <li><img src="assets/tech/python.svg" width="20" height="20" alt=""><span>Python</span></li>
+              <li><span>REST APIs</span></li>
+              <li><span>gRPC</span></li>
+              <li><img src="assets/tech/apachekafka.svg" width="20" height="20" alt=""><span>Kafka</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Databases &amp; performance</h4>
+            <ul class="stack-list">
+              <li><img src="assets/tech/postgresql.svg" width="20" height="20" alt=""><span>PostgreSQL</span></li>
+              <li><span>Redis</span></li>
+              <li><span>SQL</span></li>
+              <li><span>Schema design</span></li>
+              <li><span>Query tuning &amp; indexing</span></li>
+              <li><span>Connection pooling</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Full stack &amp; mobile</h4>
+            <ul class="stack-list">
+              <li><img src="assets/tech/typescript.svg" width="20" height="20" alt=""><span>TypeScript</span></li>
+              <li><img src="assets/tech/react.svg" width="20" height="20" alt=""><span>React</span></li>
+              <li><span>Next.js</span></li>
+              <li><img src="assets/tech/javascript.svg" width="20" height="20" alt=""><span>JavaScript</span></li>
+              <li><img src="assets/tech/flutter.svg" width="20" height="20" alt=""><span>Flutter</span></li>
+              <li><span>WebSockets</span></li>
+              <li><span>Three.js</span></li>
+              <li><span>Mapbox</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Cloud &amp; observability</h4>
+            <ul class="stack-list">
+              <li><span>AWS</span></li>
+              <li><span>GCP</span></li>
+              <li><img src="assets/tech/docker.svg" width="20" height="20" alt=""><span>Docker</span></li>
+              <li><span>Kubernetes</span></li>
+              <li><span>Terraform</span></li>
+              <li><span>Git</span></li>
+              <li><span>CI/CD</span></li>
+              <li><span>OpenTelemetry</span></li>
+              <li><span>Jaeger</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Applied AI &amp; computer vision</h4>
+            <ul class="stack-list">
+              <li><span>RAG</span></li>
+              <li><span>LiteLLM</span></li>
+              <li><span>Gemini</span></li>
+              <li><span>PyTorch</span></li>
+              <li><span>OpenCV</span></li>
+              <li><span>CUDA</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Testing &amp; delivery</h4>
+            <ul class="stack-list">
+              <li><span>Vitest</span></li>
+              <li><span>Playwright</span></li>
+              <li><span>API testing</span></li>
+              <li><span>Regression testing</span></li>
+              <li><span>Code review</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="stack-section" aria-labelledby="exploring-stack-heading" data-reveal>
+        <h3 id="exploring-stack-heading">Exploring</h3>
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h4>Web3 &amp; blockchain</h4>
+            <p>Reading node data and turning on-chain events into queryable records.</p>
+            <ul class="stack-list">
+              <li><span>Bitcoin Core</span></li>
+              <li><span>JSON-RPC</span></li>
+              <li><span>Ethereum</span></li>
+              <li><span>Solidity</span></li>
+              <li><span>On-chain indexing</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Low-latency systems &amp; HFT</h4>
+            <p>Following market data from an exchange feed to an in-memory order book.</p>
+            <ul class="stack-list">
+              <li><img src="assets/tech/cplusplus.svg" width="20" height="20" alt=""><span>C++</span></li>
+              <li><img src="assets/tech/rust.svg" width="20" height="20" alt=""><span>Rust</span></li>
+              <li><span>OCaml / OxCaml</span></li>
+              <li><span>Order book reconstruction</span></li>
+              <li><span>Market replay</span></li>
+              <li><span>Latency profiling</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Market data storage</h4>
+            <p>Comparing storage for trades and quotes, plus local key-value state.</p>
+            <ul class="stack-list">
+              <li><span>ClickHouse</span></li>
+              <li><span>TimescaleDB</span></li>
+              <li><span>kdb+ / q</span></li>
+              <li><span>RocksDB</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Vector search for AI</h4>
+            <p>Storing embeddings and finding relevant documents for RAG.</p>
+            <ul class="stack-list">
+              <li><span>pgvector</span></li>
+              <li><span>Qdrant</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section class="systems" id="experience" aria-labelledby="systems-heading">
@@ -119,10 +227,10 @@
       </header>
       <div class="system-stories">
         <details name="engineering-story" open>
-          <summary><span class="role-summary"><strong>Hyperscal Digital Indonesia</strong><small>Backend Engineer · Apr 2026 – Present</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
+          <summary><span class="role-summary"><span class="role-company"><strong>Hyperscal Digital Indonesia</strong><span class="role-partner"><span>with</span> Converge ICT</span></span><small>Backend Engineer · Apr 2026 – Present</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>One incident, several field teams.</h3>
-            <p>I moved case and workforce workflows from Java to Go. Kafka takes downstream updates off the request path. Grouping related incidents and routing them to field teams helped improve resolution speed by about 25%.</p>
+            <p>I worked with Converge ICT to design case and workforce management workflows. I moved Java workflows to Go microservices backed by PostgreSQL and used Kafka to handle downstream updates after each commit. Grouping incidents and routing them to field teams helped improve resolution speed by about 25%.</p>
             <ol class="signal-path">
               <li>Related reports</li>
               <li>Go services</li>
@@ -134,7 +242,7 @@
           <summary><span class="role-summary"><strong>Superbank</strong><small>Backend Engineer Intern · Oct 2025 – Apr 2026</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Make a service easier to debug.</h3>
-            <p>I built React and TypeScript features in Backstage, connected Go APIs, and used OpenTelemetry to make it easier to trace failures. The tracing work helped improve SRE triage efficiency by about 40%.</p>
+            <p>I connected Go APIs to Backstage and used OpenTelemetry to trace failures, helping improve SRE triage efficiency by about 40%. I also shipped and tested an AWS-hosted Slack assistant that used LiteLLM and RAG to answer routine HR questions.</p>
             <ol class="signal-path">
               <li>Go APIs</li>
               <li>Backstage</li>
@@ -146,7 +254,7 @@
           <summary><span class="role-summary"><strong>HIGO</strong><small>Machine Learning Engineer Intern · Aug – Oct 2025</small></span><span class="summary-icon" aria-hidden="true">+</span></summary>
           <div class="system-panel">
             <h3>Keep up with the camera.</h3>
-            <p>I optimized RTSP video ingestion and GPU inference using Python, OpenCV, and PyTorch. I also added model evaluation and regression tests for the retail analytics pipeline.</p>
+            <p>I optimized RTSP video ingestion and CUDA inference on GCP using Python, OpenCV, and PyTorch. I added model evaluation and regression tests for the retail analytics pipeline.</p>
             <ol class="signal-path">
               <li>Video input</li>
               <li>GPU inference</li>
@@ -178,24 +286,6 @@
             </ol>
           </div>
         </details>
-      </div>
-    </section>
-
-    <section class="request-section" aria-labelledby="request-heading" data-reveal>
-      <header>
-        <h2 id="request-heading">Behind an API call</h2>
-        <p>Run a simulated incident request and follow it through validation, a database write, and a Kafka event.</p>
-      </header>
-      <div class="request-demo" data-request-demo>
-        <div class="request-window">
-          <div class="request-title"><span aria-hidden="true">&gt;_</span> <strong>Follow a request</strong><small>Simulation</small></div>
-          <pre class="request-command"><code>POST <b>/incidents</b></code></pre>
-          <ol class="request-flow" aria-label="Request flow">
-            <li><b>Go API</b><span>Validate</span></li>
-            <li><b>PostgreSQL</b><span>Save</span></li>
-            <li><b>Kafka</b><span>Publish</span></li>
-          </ol>
-        </div>
       </div>
     </section>
 
