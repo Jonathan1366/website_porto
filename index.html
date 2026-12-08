@@ -33,7 +33,26 @@
   <main id="main" class="shell">
 
     <section class="profile" aria-labelledby="hero-heading">
-      <canvas class="profile-art" aria-hidden="true"></canvas>
+      <div class="profile-visual" aria-hidden="true">
+        <canvas class="profile-art"></canvas>
+        <pre class="profile-code"><code>// services/events.go
+
+func (s *Service) Handle(ctx context.Context, event Event) error {
+    ctx, cancel := context.WithTimeout(ctx, s.timeout)
+    defer cancel()
+
+    return s.store.Append(ctx, event)
+}
+
+// local build
+$ go test ./...
+$ go build ./cmd/server
+
+SELECT id, created_at
+FROM events
+ORDER BY created_at DESC
+LIMIT 50;</code></pre>
+      </div>
       <div class="profile-content">
         <p class="profile-name">Jonathan Farrel Emanuel <span aria-hidden="true">/</span> <span>Jakarta, Indonesia</span></p>
         <h1 id="hero-heading">Backend Software Engineer</h1>
@@ -400,12 +419,15 @@
       <div>
         <h2>Get in touch</h2>
         <p>Have a backend role in mind or want to ask about a project? Send me a note.</p>
-        <a class="text-link footer-email" href="mailto:jonathanfarelemanuel@gmail.com">jonathanfarelemanuel@gmail.com</a>
+        <address class="footer-contact">
+          <a class="text-link footer-email" href="mailto:jonathanfarelemanuel@gmail.com">jonathanfarelemanuel@gmail.com</a>
+          <a class="text-link" href="https://wa.me/6281367408145" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span> <span>0813 6740 8145</span></a>
+        </address>
       </div>
       <nav aria-label="Contact and profiles">
         <a href="https://www.linkedin.com/in/jonathanfarrel/">LinkedIn</a>
         <a href="https://github.com/Jonathan1366">GitHub</a>
-        <a href="mailto:jonathanfarelemanuel@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>
+        <a class="resume-link" href="/resume/jonathan-farrel-emanuel-resume.pdf" target="_blank" rel="noopener noreferrer" data-resume-preview><span>Résumé</span><span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>

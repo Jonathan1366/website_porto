@@ -6,8 +6,10 @@ import {
   t,
   translatePage,
 } from './locale';
+import { mountResumeViewer } from './resume-viewer';
 
 translatePage();
+mountResumeViewer();
 const root = document.documentElement;
 const selector = document.querySelector<HTMLSelectElement>('.language')!;
 selector.value = language;
