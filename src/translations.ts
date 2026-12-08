@@ -38,6 +38,8 @@ export const messages: Record<string, [string, string]> = {
   "Storing embeddings and finding relevant documents for RAG.": ["Menyimpan embedding dan mencari dokumen yang relevan untuk RAG.", "存储向量嵌入并为 RAG 检索相关文档。"],
   "Stack": ["Teknologi", "技术栈"],
   "Work & projects": ["Pekerjaan & proyek", "工作与项目"],
+  "Serverless databases": ["Database serverless", "无服务器数据库"],
+  "Comparing managed PostgreSQL and SQLite-compatible options for web apps.": ["Membandingkan PostgreSQL terkelola dan database yang kompatibel dengan SQLite untuk aplikasi web.", "比较适合 Web 应用的托管 PostgreSQL 与 SQLite 兼容数据库。"],
   "Backend & integration": ["Backend & integrasi", "后端与集成"],
   "Databases & performance": ["Database & performa", "数据库与性能"],
   "Schema design": ["Desain skema", "模式设计"],
