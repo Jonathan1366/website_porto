@@ -133,12 +133,13 @@ body { color: var(--ink); background: var(--paper); }
   font-size: .91rem;
   line-height: 1.55;
 }
+.focus-panel p + p { margin-top: 9px; }
+.focus-references { display: flex; flex-wrap: wrap; gap: 0 17px; margin-top: 8px; }
 .focus-reference {
   display: inline-flex;
   align-items: baseline;
   gap: 7px;
   min-height: 30px;
-  margin-top: 7px;
   padding-block: 5px;
   font-size: .8rem;
   font-weight: 610;
@@ -161,7 +162,7 @@ body { color: var(--ink); background: var(--paper); }
   .system-stories summary:is(:hover, :focus-visible) .role-summary { translate: 4px 0; }
   .focus-topic[open] .focus-panel::before { animation: focus-panel-rule .36s var(--motion-ease) both; }
   .focus-topic[open] .focus-panel p { animation: enter-feature .31s var(--motion-ease) both; }
-  .focus-topic[open] .focus-reference { animation: enter-feature .33s var(--motion-ease) .06s both; }
+  .focus-topic[open] .focus-references { animation: enter-feature .33s var(--motion-ease) .06s both; }
   .focus-reference:is(:hover, :focus-visible) > span:last-child { translate: 2px -2px; }
   @keyframes focus-panel-rule { from { scale: 0 1; } }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {

@@ -236,45 +236,69 @@
         <h3 id="engineering-core-heading">Focus</h3>
         <div class="focus-grid">
           <details class="focus-topic">
-            <summary><span>API design and security</span><i aria-hidden="true"></i></summary>
+            <summary><span>Backend APIs and security</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Define stable contracts for Go and Java APIs. Validate inputs, verify caller identity, and check access to each resource. Test that existing clients still work and that callers cannot read or modify records they do not own or manage.</p>
-              <a class="focus-reference" href="https://api-security.owasp.org/" target="_blank" rel="noopener noreferrer"><span>OWASP API Security</span><span aria-hidden="true">↗</span></a>
+              <p>Define stable REST and gRPC contracts for Go and Java services. Validate inputs, authenticate callers, and check authorization on each resource. Test compatibility and tenant boundaries before release.</p>
+              <p>A token bucket allows short bursts while capping the sustained request rate. Measure throttled requests alongside errors and latency.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://api-security.owasp.org/" target="_blank" rel="noopener noreferrer"><span>OWASP API Security</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter" target="_blank" rel="noopener noreferrer"><span>Token bucket rate limiting</span><span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Distributed systems and reliability</span><i aria-hidden="true"></i></summary>
+            <summary><span>Distributed systems and microservices</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Set realistic request deadlines and carry trace context across services. If a database write must emit an event, store both in the same transaction using an outbox. Deduplicate Kafka deliveries and limit retries so a failing service does not overload its neighbors.</p>
-              <a class="focus-reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener noreferrer"><span>Transactional outbox guide</span><span aria-hidden="true">↗</span></a>
+              <p>Give each service ownership of its data. Use synchronous APIs for decisions a caller needs immediately and Kafka for work that can finish later. A transactional outbox stores the state change and its event in one commit.</p>
+              <p>Make consumers idempotent. Set deadlines and cap retries with exponential backoff and jitter. Use traces and queue lag to find where failures accumulate.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener noreferrer"><span>Transactional outbox guide</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="work/observability.html"><span>View the tracing project</span><span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </details>
           <details class="focus-topic">
             <summary><span>Performance and latency</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Measure p95 and p99 latency under realistic load. Use Go profiles and PostgreSQL query plans to find the bottleneck, then test optimizations such as a better index or a Redis cache. Compare latency and throughput before and after each change.</p>
-              <a class="focus-reference" href="https://go.dev/doc/diagnostics#profiling" target="_blank" rel="noopener noreferrer"><span>Go performance diagnostics</span><span aria-hidden="true">↗</span></a>
+              <p>Measure throughput and p95 and p99 latency at comparable loads. Use Go profiles, traces, and PostgreSQL query plans to tell whether CPU, queueing, or database work dominates.</p>
+              <p>Consider a B-tree for equality or range queries, and account for extra write cost. When repeated reads justify a Redis cache, set freshness and eviction rules and remeasure the slow requests.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://go.dev/doc/diagnostics#profiling" target="_blank" rel="noopener noreferrer"><span>Go performance diagnostics</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="https://www.postgresql.org/docs/current/indexes-types.html" target="_blank" rel="noopener noreferrer"><span>PostgreSQL index types</span><span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Payment systems and reconciliation</span><i aria-hidden="true"></i></summary>
+            <summary><span>Payments and ledger integrity</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Track authorizations, captures, and refunds as separate operations. Use idempotency keys for retries, verify webhook signatures, and deduplicate events before updating payment state. Reconcile the internal ledger against processor settlement reports.</p>
-              <a class="focus-reference" href="https://docs.stripe.com/webhooks#best-practices" target="_blank" rel="noopener noreferrer"><span>Payment webhook practices</span><span aria-hidden="true">↗</span></a>
+              <p>Model authorizations, captures, and refunds as explicit state transitions. Post balanced debit and credit entries atomically and keep amounts in integer minor units with an explicit currency.</p>
+              <p>Use stable idempotency keys, verify webhook signatures, and deduplicate events. Match ledger records to processor references and reconcile fees, refunds, and payouts.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://docs.stripe.com/webhooks#best-practices" target="_blank" rel="noopener noreferrer"><span>Payment webhook practices</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="https://docs.stripe.com/reports/payout-reconciliation" target="_blank" rel="noopener noreferrer"><span>Payout reconciliation</span><span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Blockchain infrastructure</span><i aria-hidden="true"></i></summary>
+            <summary><span>Web3 and blockchain infrastructure</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Keep pending and confirmed transactions distinct. Store both block height and hash so an indexer can detect a chain reorganization, roll back affected records, and resume from a known block.</p>
-              <a class="focus-reference" href="https://ethereum.org/en/developers/docs/apis/json-rpc/#block-parameter" target="_blank" rel="noopener noreferrer"><span>Ethereum block references</span><span aria-hidden="true">↗</span></a>
+              <p>Design RPC ingestion and indexing around the chain’s confirmation and finality rules. Checkpoint by block height and hash, and make writes replayable so an indexer can roll back and rebuild after a reorganization.</p>
+              <p>A Merkle proof can verify data against a trusted root. Track finality separately when deciding when an on-chain event can trigger a downstream action.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://ethereum.org/en/developers/docs/apis/json-rpc/#block-parameter" target="_blank" rel="noopener noreferrer"><span>Ethereum block references</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/" target="_blank" rel="noopener noreferrer"><span>Merkle Patricia trie</span><span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </details>
           <details class="focus-topic">
-            <summary><span>Real-time markets and HFT</span><i aria-hidden="true"></i></summary>
+            <summary><span>Market data and HFT systems</span><i aria-hidden="true"></i></summary>
             <div class="focus-panel">
-              <p>Build an order book from a snapshot and sequenced updates. Resync after a gap and replay recorded feeds to verify recovery. Measure end-to-end p99 latency under load before optimizing hot paths in C++ or OxCaml.</p>
-              <a class="focus-reference" href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#full-channel" target="_blank" rel="noopener noreferrer"><span>Order book synchronization</span><span aria-hidden="true">↗</span></a>
+              <p>Rebuild an order book from a snapshot and sequenced updates. Use a hash map for order IDs and a balanced tree for sorted price levels. Resync when sequence numbers go missing, then verify recovery by replaying recorded feeds.</p>
+              <p>Benchmark end-to-end p99 latency during bursts. Keep queues bounded, decide how to handle overload, and measure allocations before optimizing hot paths in C++ or experimenting with OxCaml’s zero-allocation checks.</p>
+              <div class="focus-references">
+                <a class="focus-reference" href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#full-channel" target="_blank" rel="noopener noreferrer"><span>Order book synchronization</span><span aria-hidden="true">↗</span></a>
+                <a class="focus-reference" href="https://oxcaml.org/documentation/miscellaneous-extensions/zero_alloc_check/" target="_blank" rel="noopener noreferrer"><span>OxCaml allocation checker</span><span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </details>
         </div>
