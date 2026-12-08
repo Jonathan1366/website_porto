@@ -221,15 +221,52 @@
           </div>
         </div>
       </section>
-      <section class="engineering-core" aria-labelledby="engineering-core-heading" data-reveal>
-        <h3 id="engineering-core-heading">Five backend concepts, from Web2 to Web3 and HFT</h3>
-        <ol>
-          <li><h4>API contracts</h4><p>Build Go and Java services with REST or gRPC contracts that web and mobile clients can rely on.</p></li>
-          <li><h4>Distributed systems</h4><p>Handle retries and duplicate events, and reason about when services agree on state.</p></li>
-          <li><h4>Storage and performance</h4><p>Model transactions in PostgreSQL, cache hot data in Redis, and choose indexes for real queries.</p></li>
-          <li><h4>Blockchain state</h4><p>Follow how nodes validate transactions and how indexers handle confirmations and chain reorganizations.</p></li>
-          <li><h4>Low-latency market systems</h4><p>Explore C++ and OCaml/OxCaml for processing market feeds, rebuilding order books, and measuring tail latency.</p></li>
-        </ol>
+      <section class="engineering-core" id="focus" aria-labelledby="engineering-core-heading" data-reveal>
+        <h3 id="engineering-core-heading">Focus</h3>
+        <div class="focus-grid">
+          <details class="focus-topic">
+            <summary><span>API contracts</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>Define request, response, and error shapes before building Go or Java handlers. Test changes against existing clients and set deadlines so a slow dependency does not hold a request open indefinitely.</p>
+              <a class="focus-reference" href="https://grpc.io/docs/guides/deadlines/" target="_blank" rel="noopener noreferrer"><span>gRPC deadline guide</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="focus-topic">
+            <summary><span>Distributed systems</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>When a database change must publish an event, write the change and an outbox record in the same transaction. Use stable event IDs to handle duplicate delivery, and retry transient failures with backoff and a limit.</p>
+              <a class="focus-reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener noreferrer"><span>Transactional outbox guide</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="focus-topic">
+            <summary><span>Storage and performance</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>Use constraints to protect data integrity in PostgreSQL. Read query plans before adding indexes, and define when Redis entries expire or get invalidated so cached reads have predictable freshness.</p>
+              <a class="focus-reference" href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer"><span>PostgreSQL query plans</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="focus-topic">
+            <summary><span>Payment systems</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>Track authorizations, captures, and refunds as separate operations. Use idempotency keys for retries, verify webhook signatures, and deduplicate events before updating payment state. Reconcile the internal ledger against processor settlement reports.</p>
+              <a class="focus-reference" href="https://docs.stripe.com/webhooks#best-practices" target="_blank" rel="noopener noreferrer"><span>Payment webhook practices</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="focus-topic">
+            <summary><span>Blockchain state</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>Keep pending and confirmed transactions distinct. Store both block height and hash so an indexer can detect a chain reorganization, roll back affected records, and resume from a known block.</p>
+              <a class="focus-reference" href="https://ethereum.org/en/developers/docs/apis/json-rpc/#block-parameter" target="_blank" rel="noopener noreferrer"><span>Ethereum block references</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="focus-topic">
+            <summary><span>Low-latency market systems</span><i aria-hidden="true"></i></summary>
+            <div class="focus-panel">
+              <p>Build an order book from a snapshot and sequenced updates. Resync after a gap and replay recorded feeds to verify recovery. Measure end-to-end p99 latency under load before optimizing hot paths in C++ or OxCaml.</p>
+              <a class="focus-reference" href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#full-channel" target="_blank" rel="noopener noreferrer"><span>Order book synchronization</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
       </section>
     </section>
 
