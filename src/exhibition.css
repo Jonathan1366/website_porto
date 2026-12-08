@@ -213,6 +213,7 @@ body { color: var(--ink); background: var(--paper); }
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px;
   max-width: 100%; min-height: 28px;
 }
+.footer-contact .contact-icon { flex: none; width: 18px; height: 18px; }
 .footer-inner nav { align-items: center; }
 .footer-inner .resume-link {
   display: inline-flex; align-items: center; gap: 12px; min-height: 40px;
