@@ -45,6 +45,7 @@ body { color: var(--ink); background: var(--paper); }
 .index-links a { display: block; padding: 11px 0; }
 .index-links a + a { border-top: 1px solid var(--rule); }
 .stack-strip { margin-bottom: clamp(44px,7vw,96px); }
+.stack-strip .stack-note { margin: -7px 0 22px; color: var(--muted); font-size: .84rem; }
 .stack-section + .stack-section { margin-top: 24px; }
 .stack-section h3 { margin-bottom: 10px; font: 550 .77rem/1.5 var(--mono); color: var(--muted); }
 .stack-grid {
@@ -54,17 +55,31 @@ body { color: var(--ink); background: var(--paper); }
   border: 1px solid var(--rule);
   background: var(--rule);
 }
-.stack-section:last-child .stack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.stack-section[aria-labelledby="exploring-stack-heading"] .stack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .stack-group { min-width: 0; padding: clamp(13px,2vw,26px); background: var(--paper); }
 .stack-group h4 { margin-bottom: 11px; font-size: 1rem; line-height: 1.3; letter-spacing: -.023em; }
 .stack-group p { margin: -4px 0 11px; max-width: 52ch; color: var(--muted); font-size: .85rem; line-height: 1.55; }
 .stack-list { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; list-style: none; margin: 0; padding: 0; }
-.stack-list li {
-  display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 29px;
-  padding: 3px 8px; border: 1px solid var(--rule); border-radius: 4px; font-size: .81rem; line-height: 1.4;
+.stack-list li { max-width: 100%; }
+.stack-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 33px; max-width: 100%;
+  padding: 4px 7px; border: 1px solid var(--rule); border-radius: 4px;
+  color: var(--ink); font-size: .81rem; line-height: 1.4; text-decoration: none;
 }
-.stack-list img { flex: none; width: 18px; height: 18px; }
-:root[data-theme="night"] .stack-list img { background: #eee; padding: 1px; border-radius: 2px; }
+.stack-link:is(:hover,:focus-visible) { background: var(--surface); border-color: var(--ink); }
+.stack-link img { flex: none; width: 18px; height: 18px; object-fit: contain; }
+.stack-arrow { color: var(--muted); font: .76em var(--mono); }
+:root[data-theme="night"] .stack-link img { background: #eee; padding: 1px; border-radius: 2px; }
+.engineering-core { margin-top: clamp(26px,4vw,46px); }
+.engineering-core h3 { margin: 0 0 16px; font-size: clamp(1.2rem,2.35vw,1.7rem); line-height: 1.2; letter-spacing: -.035em; }
+.engineering-core ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); border-top: 1px solid var(--rule); }
+.engineering-core li { padding: 13px 13px 13px 0; border-bottom: 1px solid var(--rule); }
+.engineering-core h4 { font-size: .9rem; line-height: 1.35; }
+.engineering-core p { margin: 5px 0 0; color: var(--muted); font-size: .83rem; line-height: 1.48; }
+@media (prefers-reduced-motion: no-preference) {
+  .stack-arrow { transition: translate .18s var(--motion-ease); }
+  .stack-link:is(:hover,:focus-visible) .stack-arrow { translate: 2px -2px; }
+}
 .role-company { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .role-partner { padding: 2px 8px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); font-size: .79rem; }
 .role-partner > span { color: var(--muted); font-weight: 450; }
@@ -146,6 +161,7 @@ body { color: var(--ink); background: var(--paper); }
 .profile-facts div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
 .profile-facts dt { color: var(--muted); font: .76rem/1.4 var(--mono); }
 .profile-facts dd { margin: 5px 0 0; font-size: clamp(.92rem,1.7vw,1.35rem); font-weight: 630; letter-spacing: -.025em; }
+.profile-facts .focus-detail { margin-top: 3px; color: var(--muted); font-size: .8rem; font-weight: 470; letter-spacing: normal; }
 
 .work-index { padding-block: clamp(44px,7vw,95px) clamp(30px,5vw,60px); }
 .work-index h2,.stack-strip h2,.systems h2,.writing-callout h2 {
@@ -240,7 +256,9 @@ body { color: var(--ink); background: var(--paper); }
 }
 @media (max-width: 860px) {
   .stack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .engineering-core ol { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 540px) {
-  .stack-grid,.stack-section:last-child .stack-grid { grid-template-columns: 1fr; }
+  .stack-grid,.stack-section[aria-labelledby="exploring-stack-heading"] .stack-grid { grid-template-columns: 1fr; }
+  .engineering-core ol { grid-template-columns: 1fr; }
 }
